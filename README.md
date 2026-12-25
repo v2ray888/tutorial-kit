@@ -100,3 +100,14 @@ mcp/server.mjs      零依赖 MCP 服务器
 SKILL.md            给模型看的说明书
 Dockerfile          含 chromium + ffmpeg + 中文字体
 ```
+
+## 多端
+
+同一条产线支持 iOS 与 Android：在 `app.json` 写 `"theme": "android"`，会切到 Material 3 皮肤（412×915 画布、App Bar、圆角 16 卡片、M3 开关、pill 导航），长图/视频/站点自动按新比例排版，命令一个字都不用改。
+
+```bash
+python3 tk.py all examples/demo/app.json        # iOS
+# app.json 加 "theme": "android" 后同一命令即出安卓版
+```
+
+Windows 桌面端窗口是横版（1280×800），需要单独的窗口皮肤与 1280×720 横版视频变体，尚未内置。

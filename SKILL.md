@@ -115,3 +115,16 @@ tk deploy out/mytut/site --project my-proj # 上线（项目不存在会自动�
 | `strict mode violation` | 同一 HTML 里重复 `id` |
 | TTS 报 SSL | 没加 `PYTHONPATH=~/.config/tourwright-tts` |
 | 部署报项目不存在 | 用 `tk deploy`，它会自动创建 |
+
+## 多端主题（iOS / Android / Windows）
+
+`app.json` 里加 `"theme": "android"` 即可切换皮肤，其余字段完全不变：
+
+| theme | 画布 | 皮肤文件 | 说明 |
+|---|---|---|---|
+| ios（默认） | 390×844 | templates/ui.css | 蓝渐变导航、iOS 开关、四 tab |
+| android | 412×915 | templates/ui-android.css | Material 3：状态栏时间在左、App Bar、圆角 16 卡片、M3 开关、pill 导航 |
+
+图片、长图宽度、视频尺寸由 `THEMES` 自动换算，长图/视频/站点代码无需改。
+
+Windows 桌面端暂未提供皮肤：窗口是横版（1280×800），需要额外的窗口标题栏 + 侧栏部件，且竖版 720×1280 视频放横版窗口图会偏小，建议视频单独出 1280×720 横版变体。

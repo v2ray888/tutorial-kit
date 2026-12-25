@@ -189,11 +189,14 @@ def screens_html(app):
     for sid, spec in app.get('screens', {}).items():
         parts.append(build_screen(sid, spec))
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<style>{css()}</style></head><body>{''.join(parts)}</body></html>"""
+<style>{css(app.get('theme','ios'))}</style></head><body>{''.join(parts)}</body></html>"""
 
 # ─────────────────────────── CSS ───────────────────────────
-def css():
-    f = TPL / "ui.css"
+THEMES = {'ios': (390, 844, 2.7), 'android': (412, 915, 2.6), 'win': (1280, 800, 2)}
+
+def css(theme='ios'):
+    f = TPL / f"ui-{theme}.css"
+    if not f.exists(): f = TPL / "ui.css"
     return f.read_text() if f.exists() else ""
 
 # ─────────────────────────── 渲染 ───────────────────────────
@@ -238,11 +241,13 @@ await b.close();
 console.log(JSON.stringify(out));
 """
 
-def render_screens(app, html_path, outdir, dsf=2.7):
+def render_screens(app, html_path, outdir, dsf=None):
     outdir = Path(outdir); outdir.mkdir(parents=True, exist_ok=True)
+    w, h, d = THEMES.get(app.get('theme', 'ios'), THEMES['ios'])
+    dsf = dsf or d
     ids = list(app.get('screens', {}).keys())
     body = f"""
-const p = await b.newPage({{ viewport: {{ width: 390, height: 844 }}, deviceScaleFactor: {dsf} }});
+const p = await b.newPage({{ viewport: {{ width: {w}, height: {h} }}, deviceScaleFactor: {dsf} }});
 await p.goto('file://{html_path}');
 for (const id of {json.dumps(ids)}) {{
   await p.evaluate(i => {{ document.querySelectorAll('.screen').forEach(e => e.style.display = e.id === i ? 'block' : 'none'); }}, id);
