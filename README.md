@@ -166,6 +166,8 @@ python3 tk.py narrated examples/web/app.json
 - 每屏的口播起点 = 前面所有语音的累加；点击动作自动提前 0.9 秒，让光标飞到按钮上、点下去、再切屏，声音正好落在新一屏的第一句
 - 开场/结尾用 vistaro 的 title card，标题、准备事项、结语都取自 `app.json` 的 `hero` / `prepare` / `end_*`
 - 语音按 `文本哈希` 缓存到 `out/<slug>/voice/`，改一句口播只重生成那一句
+- 四端都支持，只有两个参数按端变：录制倍率 `NARR_SCALE`（ios/android 3 倍、win/web 1 倍，即 1170×2532 / 1236×2745 / 1280×800 / 1440×900）和字幕缩放（手机 0.45，否则 4% 帧高在 9:19.5 画幅里会糊满屏）
+- 已知瑕疵：手机端字幕会压到底部 tab bar 上，vistaro 只避让 target 和光标，不认你那根 tab bar
 - 需要本机有 vistaro：`TK_VISTARO=/path/to/vistaro`（不给就走 `npx -y vistaro`）；自备 chromium 时设 `VISTARO_BROWSER=/usr/local/bin/chromium`
 
 ### 一份 app.json 出四种产物
@@ -174,5 +176,5 @@ python3 tk.py narrated examples/web/app.json
 |---|---|---|
 | `tk guide` | 1080 长图 | 小红书、公众号、图文教程站 |
 | `tk video` | 720×1280 竖版配音 | 抖音、快手、视频号 |
-| `tk narrated` | 1440×900 有声演示片 | 官网、B 站、YouTube、软件落地页 |
+| `tk narrated` | 有声演示片（尺寸随 theme 变） | 官网、B 站、YouTube、软件落地页 |
 | `tk site` | 静态站 | Cloudflare Pages |

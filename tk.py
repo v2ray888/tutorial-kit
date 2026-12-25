@@ -905,6 +905,7 @@ def build_vistaro(app, outdir, starts=None, intro_dur=0.0, outro_dur=0.0, tail=1
                           'duration': round(outro_dur, 1), 'background': '#0e0e10', 'color': '#fff'}
     cfg = {'meta': {'title': app.get('seo_title') or app.get('app', ''), 'slug': app.get('slug', 'demo'),
                     'app': app.get('app', ''), 'locale': 'zh-CN', 'cursor': 'mac',
+                    'subtitleScale': 0.45 if theme in ('ios', 'android') else 1,
                     'tailMs': int(tail * 1000), 'brand': brand},
            'steps': steps}
     (d / 'vistaro.config.json').write_text(json.dumps(cfg, ensure_ascii=False, indent=2))
@@ -916,11 +917,14 @@ def vistaro_bin():
         return ex.split()
     return ['npx', '-y', 'vistaro']
 
+NARR_SCALE = {'ios': 3, 'android': 3, 'win': 1, 'web': 1}
+
 def compose_narrated(app, outdir, out_mp4, voice='zh-CN-XiaoxiaoNeural', rate='+4%',
                      intro_dur=3.0, outro_dur=2.5, tail=1.2):
     """有声演示片：vistaro 出画面，edge-tts 出中文旁白，两边共用同一组真实时长。"""
     theme = app.get('theme', 'ios')
     w, h, _ = THEMES.get(theme, THEMES['ios'])
+    scale = NARR_SCALE.get(theme, 1)
     steps = app.get('steps', [])
     tmp = ROOT / '_vid_narr'
     shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()
@@ -961,8 +965,8 @@ def compose_narrated(app, outdir, out_mp4, voice='zh-CN-XiaoxiaoNeural', rate='+
     d, n, _ = build_vistaro(app, outdir, starts, intro_dur, outro_dur, tail)
     silent = tmp / 'silent.mp4'
     cmd = vistaro_bin() + ['export', str(d), '-o', str(silent), '-d', str(T),
-                           '-w', str(w), '-H', str(h)]
-    print(f'  vistaro 录制 {T:.1f}s …', flush=True)
+                           '-w', str(w), '-H', str(h), '--scale', str(scale)]
+    print(f'  vistaro 录制 {T:.1f}s  {w * scale}×{h * scale} …', flush=True)
     r = subprocess.run(cmd, env=dict(os.environ), capture_output=True, text=True)
     if not silent.exists():
         raise SystemExit(f'vistaro 导出失败：\n{(r.stdout or "")[-1200:]}\n{(r.stderr or "")[-800:]}')
