@@ -14,7 +14,8 @@ tutorial-kit —— 把一份 app.json 变成「教程长图 + 竖版视频 + �
 
 设计原则：确定性全在代码里，判断留给模型。数据只描述「说什么」，不描述「怎么画」。
 """
-import argparse, json, os, re, shutil, subprocess, sys, tempfile, glob, time
+import argparse
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, glob, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -864,7 +865,9 @@ def vsec(txt, cps=4.8, pad=0.9):
     txt = re.sub(r'<[^>]+>', '', txt or '')
     return round(pad + len(txt) / cps, 1)
 
-def build_vistaro(app, outdir):
+def build_vistaro(app, outdir, starts=None, intro_dur=0.0, outro_dur=0.0, tail=1.2):
+    """app.json → index.html + vistaro.config.json。
+    starts 为每步起始秒数（来自真实 TTS 时长）；不给就按字数估算。"""
     theme = app.get('theme', 'ios')
     w, h, _ = THEMES.get(theme, THEMES['ios'])
     d = Path(outdir); d.mkdir(parents=True, exist_ok=True)
@@ -873,34 +876,124 @@ def build_vistaro(app, outdir):
         f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
         f'<title>{app.get("app","")}</title><style>{css(theme)}</style>'
         f'<style>{VISTARO_ADAPT % {"w": w, "h": h}}</style></head><body>{body}</body></html>')
-    steps, t = [], 0.0
+    steps, t, prev = [], float(intro_dur), float(intro_dur)
     for i, st in enumerate(app.get('steps', [])):
         sid = st.get('screen')
+        at = round(starts[i], 2) if starts else round(t, 1)
         hit = st.get('hit')
         if hit:
-            steps.append({'id': f'{sid}-click', 'time': f'{t:.1f}s', 'action': 'click',
+            ct = round(max(prev + 0.35, at - 0.9), 2)
+            steps.append({'id': f'{sid}-click', 'time': f'{ct}s', 'action': 'click',
                           'target': hit, 'guide': False, 'subtitle': None})
-            t = round(t + 0.6, 1)
-        act = {'id': sid, 'time': f'{t:.1f}s', 'action': 'transitionScreen' if i else 'wait',
+        act = {'id': sid, 'time': f'{at}s', 'action': 'transitionScreen' if i else 'wait',
                'title': st.get('title', ''), 'subtitle': st.get('cap', ''),
                'narration': st.get('voice', '')}
         if i:
             act['target'] = f'#{sid}'; act['transition'] = 'cut'
         steps.append(act)
-        t = round(t + vsec(st.get('voice') or st.get('cap')), 1)
+        prev = at
+        t = at + (starts[i + 1] - at if (starts and i + 1 < len(starts)) else vsec(st.get('voice') or st.get('cap')))
+    hero = app.get('hero', {})
+    prep = app.get('prepare', [])
+    brand = {'accent': '#1a73e8'}
+    if app.get('cover_tag') or hero.get('title_lines'):
+        brand['intro'] = {'title': (app.get('app') or '').strip(),
+                          'subtitle': ' · '.join(x['t'] for x in prep[:2]) if prep else (app.get('cover_tip') or ''),
+                          'duration': round(intro_dur, 1), 'background': '#0e0e10', 'color': '#fff'}
+    if outro_dur:
+        brand['outro'] = {'title': app.get('end_big') or '完成', 'subtitle': app.get('end_p') or '',
+                          'duration': round(outro_dur, 1), 'background': '#0e0e10', 'color': '#fff'}
     cfg = {'meta': {'title': app.get('seo_title') or app.get('app', ''), 'slug': app.get('slug', 'demo'),
-                    'app': app.get('app', ''), 'locale': 'zh-CN', 'cursor': 'mac', 'tailMs': 1200,
-                    'brand': {'accent': '#1a73e8'}},
+                    'app': app.get('app', ''), 'locale': 'zh-CN', 'cursor': 'mac',
+                    'tailMs': int(tail * 1000), 'brand': brand},
            'steps': steps}
     (d / 'vistaro.config.json').write_text(json.dumps(cfg, ensure_ascii=False, indent=2))
     return d, len(steps), t
+
+def vistaro_bin():
+    ex = os.environ.get('TK_VISTARO')
+    if ex:
+        return ex.split()
+    return ['npx', '-y', 'vistaro']
+
+def compose_narrated(app, outdir, out_mp4, voice='zh-CN-XiaoxiaoNeural', rate='+4%',
+                     intro_dur=3.0, outro_dur=2.5, tail=1.2):
+    """有声演示片：vistaro 出画面，edge-tts 出中文旁白，两边共用同一组真实时长。"""
+    theme = app.get('theme', 'ios')
+    w, h, _ = THEMES.get(theme, THEMES['ios'])
+    steps = app.get('steps', [])
+    tmp = ROOT / '_vid_narr'
+    shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()
+    env = dict(os.environ)
+    tts_path = os.environ.get('TK_TTS_PATH') or os.path.expanduser('~/.config/tourwright-tts')
+    if Path(tts_path).exists():
+        env['PYTHONPATH'] = tts_path + ((':' + env['PYTHONPATH']) if env.get('PYTHONPATH') else '')
+    cache = Path(outdir).parent / 'voice'
+    cache.mkdir(parents=True, exist_ok=True)
+    mp3s, durs = [], []
+    for i, st in enumerate(steps):
+        txt = st.get('voice') or st.get('cap') or st.get('title') or ''
+        key = hashlib.md5((voice + rate + txt).encode()).hexdigest()[:10]
+        mp3 = cache / f"{app.get('slug','demo')}-{i+1}-{key}.mp3"
+        if mp3.exists() and mp3.stat().st_size > 2000:
+            d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                                      '-of', 'csv=p=0', str(mp3)], capture_output=True, text=True).stdout.strip() or 0)
+            mp3s.append(mp3); durs.append(d)
+            print(f'  voice {i+1}/{len(steps)}  {d:.1f}s  复用缓存', flush=True)
+            continue
+        r = None
+        for attempt in range(4):
+            r = subprocess.run(['edge-tts', '--voice', voice, f'--rate={rate}', '--text', txt,
+                                '--write-media', str(mp3)], env=env, capture_output=True, text=True)
+            if r.returncode == 0 and mp3.exists() and mp3.stat().st_size > 2000: break
+            print(f'  TTS 第 {i+1} 段第 {attempt+1} 次失败，重试…', flush=True)
+            time.sleep(2 + attempt * 3)
+        else:
+            raise SystemExit(f'TTS 失败（第 {i+1} 段，已重试 4 次）：\n{(r.stderr if r else "")[-600:]}')
+        d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                                  '-of', 'csv=p=0', str(mp3)], capture_output=True, text=True).stdout.strip() or 0)
+        mp3s.append(mp3); durs.append(d)
+        print(f'  voice {i+1}/{len(steps)}  {d:.1f}s', flush=True)
+    starts, t = [], intro_dur
+    for d in durs:
+        starts.append(round(t, 2)); t += d
+    T = round(t + outro_dur + tail, 2)
+    d, n, _ = build_vistaro(app, outdir, starts, intro_dur, outro_dur, tail)
+    silent = tmp / 'silent.mp4'
+    cmd = vistaro_bin() + ['export', str(d), '-o', str(silent), '-d', str(T),
+                           '-w', str(w), '-H', str(h)]
+    print(f'  vistaro 录制 {T:.1f}s …', flush=True)
+    r = subprocess.run(cmd, env=dict(os.environ), capture_output=True, text=True)
+    if not silent.exists():
+        raise SystemExit(f'vistaro 导出失败：\n{(r.stdout or "")[-1200:]}\n{(r.stderr or "")[-800:]}')
+    inputs, fl = [], []
+    for i, m in enumerate(mp3s):
+        inputs += ['-i', str(m)]
+        fl.append(f'[{i+1}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo[a{i}]')
+    tag = ''.join(f'[a{i}]' for i in range(len(mp3s)))
+    ms = int(intro_dur * 1000)
+    fl.append(f'{tag}concat=n={len(mp3s)}:v=0:a=1,adelay={ms}|{ms},apad=whole_dur={T}[out]')
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(silent)] + inputs +
+                   ['-filter_complex', ';'.join(fl), '-map', '0:v', '-map', '[out]',
+                    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-ac', '2',
+                    '-t', str(T), str(out_mp4)], check=True)
+    dur = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                          '-of', 'csv=p=0', str(out_mp4)], capture_output=True, text=True).stdout.strip()
+    return out_mp4, float(dur or 0)
 
 def cmd_vistaro(a):
     app = load(a.app); od, _ = outdirs(app)
     d, n, dur = build_vistaro(app, od / 'vistaro')
     print(f'✓ {d}\n  {n} 条动作，约 {dur:.1f}s')
     print(f'  npx vistaro check {d}')
-    print(f'  npx vistaro export {d} -o {d}/demo.mp4 --guide -w 1440 -H 900')
+    print(f'  npx vistaro export {d} -o {d}/demo.mp4 -w 1440 -H 900')
+    return 0
+
+def cmd_narrated(a):
+    app = load(a.app); od, _ = outdirs(app)
+    out = od / f"{app.get('slug','demo')}-narrated.mp4"
+    p, dur = compose_narrated(app, od / 'vistaro', out, voice=a.voice, rate=a.rate)
+    print(f'✓ 有声演示片 {dur:.1f}s → {p}')
     return 0
 
 def main():
@@ -909,10 +1002,11 @@ def main():
     for name, fn, helptext in [('doctor', cmd_doctor, '环境自检'), ('screens', cmd_screens, '渲染界面'),
                                ('guide', cmd_guide, '长图'), ('video', cmd_video, '视频'),
                                ('site', cmd_site, '站点'), ('all', cmd_all, '全流程'),
-                               ('vistaro', cmd_vistaro, '导出为 vistaro 时间轴')]:
+                               ('vistaro', cmd_vistaro, '导出为 vistaro 时间轴'),
+                               ('narrated', cmd_narrated, '有声演示片（vistaro 画面 + edge-tts 旁白）')]:
         s = sp.add_parser(name, help=helptext)
         if name != 'doctor': s.add_argument('app')
-        if name in ('video', 'all'):
+        if name in ('video', 'all', 'narrated'):
             s.add_argument('--voice', default='zh-CN-XiaoxiaoNeural')
             s.add_argument('--rate', default='+4%')
         s.set_defaults(func=fn)

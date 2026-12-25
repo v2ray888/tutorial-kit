@@ -153,3 +153,26 @@ npx vistaro export out/gmail/vistaro -o demo.mp4 -w 1440 -H 900 --guide
 - 它另外给 `guide.html`（每步一张裁剪图），不是我们的 1080 长图和静态站
 
 `steps[].hit` 是给它的选择器：这一屏的教学动作发生在**上一屏**的哪个元素上，转换时会自动插一条 `click`。
+
+### 有声演示片（vistaro 画面 + 我们的中文旁白）
+
+```bash
+python3 tk.py narrated examples/web/app.json
+# → out/gmail/gmail-narrated.mp4  1440×900，全屏原生 UI + 光标 + 中文配音
+```
+
+缝合方式：**先跑 edge-tts 拿到每段真实时长，再拿这些时长去写 vistaro 的时间轴**。所以音画不是估出来的，是同一组数字算出来的，长片也不漂。
+
+- 每屏的口播起点 = 前面所有语音的累加；点击动作自动提前 0.9 秒，让光标飞到按钮上、点下去、再切屏，声音正好落在新一屏的第一句
+- 开场/结尾用 vistaro 的 title card，标题、准备事项、结语都取自 `app.json` 的 `hero` / `prepare` / `end_*`
+- 语音按 `文本哈希` 缓存到 `out/<slug>/voice/`，改一句口播只重生成那一句
+- 需要本机有 vistaro：`TK_VISTARO=/path/to/vistaro`（不给就走 `npx -y vistaro`）；自备 chromium 时设 `VISTARO_BROWSER=/usr/local/bin/chromium`
+
+### 一份 app.json 出四种产物
+
+| 命令 | 产物 | 用途 |
+|---|---|---|
+| `tk guide` | 1080 长图 | 小红书、公众号、图文教程站 |
+| `tk video` | 720×1280 竖版配音 | 抖音、快手、视频号 |
+| `tk narrated` | 1440×900 有声演示片 | 官网、B 站、YouTube、软件落地页 |
+| `tk site` | 静态站 | Cloudflare Pages |
