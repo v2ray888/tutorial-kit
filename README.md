@@ -119,8 +119,19 @@ python3 tk.py all examples/android/app.json      # Clash Meta for Android 8 步�
 
 窗口皮肤含标题栏（− □ ×）、92px 左侧功能栏、双列卡片；长图图宽 940、视频自动转 1280×720 横版、站点视频 16:9。三套皮肤共用同一份 app.json 字段，切 `theme` 即可。
 
+网页也有（`"theme": "web"`），画布是 1440×900 的浏览器窗口，带标签栏、前进后退、地址栏：
+
+```bash
+python3 tk.py all examples/web/app.json          # Gmail 注册 8 步，1440×900 浏览器
+```
+
+网页信息密度高，视频用 1280×800「上图下字幕条」横版（左右分栏会把字压糊），长图图宽 940，站点容器放宽到 1120px。
+
 | theme | 画布 | 视频 | 长图图宽 |
 |---|---|---|---|
 | ios | 390×844 | 720×1280 | 600 |
 | android | 412×915 | 720×1280 | 600 |
 | win | 1280×800 | 1280×720 | 940 |
+| web | 1440×900 | 1280×800 | 1000 |
+
+网页皮肤常用件：`.tabs/.tab/.omni/.nb` 浏览器 chrome，`.gpage/.gcard/.gtitle/.gsub/.gfield/.gbtn/.gfoot/.glink/.gbar/.gsug/.gterms/.gchk/.gbox` 表单件；`.gpage.top` 顶部对齐（账号页），`.gpage` 居中（登录页）。

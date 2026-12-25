@@ -91,6 +91,27 @@ def win_titlebar(name=''):
 def nav_bar(spec, theme='ios', appname=''):
     if spec.get('bare'):
         return f'<div class="nav bare">{statusbar("#1C1B1F" if theme == "android" else "#fff")}</div>'
+    if theme == 'web':
+        title = spec.get('title') or appname
+        url = spec.get('url', '')
+        back = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'
+        fwd = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'
+        rel = '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/></svg>'
+        lock = ('<svg class="lock" viewBox="0 0 12 14" fill="none" stroke="#5F6368" stroke-width="1.3">'
+                '<rect x="1.4" y="6" width="9.2" height="6.6" rx="1.4"/><path d="M3.6 6V4.2a2.4 2.4 0 0 1 4.8 0V6"/></svg>')
+        star = '<svg class="star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>'
+        plus = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'
+        close = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+        return (f'<div class="nav"><div class="tabs">'
+                f'<div class="tab"><span class="fav" style="background:#1a73e8;color:#fff;font-size:10px;'
+                f'display:flex;align-items:center;justify-content:center;font-weight:700">G</span>'
+                f'<span class="tt">{title}</span><span class="cls">{close}</span></div>'
+                f'<div class="tabnew">{plus}</div></div>'
+                f'<div class="nb"><div class="nbtns"><span class="nb1">{back}</span><span class="nb1">{fwd}</span>'
+                f'<span class="nb1">{rel}</span></div>'
+                f'<div class="omni">{lock}<span class="url">{url}</span>{star}</div>'
+                f'<div class="righticons"><span class="nb2">⬒</span><span class="avatar">H</span></div></div></div>')
+
     if theme == 'win':
         title = spec.get('title', ''); left = spec.get('left'); right = spec.get('right')
         lh = ic('chev', 18, '#4B4B52', 2) if left == 'back' else (ic(left, 18, '#4B4B52', 1.9) if left else '')
@@ -219,7 +240,7 @@ def screens_html(app):
 <style>{css(app.get('theme','ios'))}</style></head><body>{''.join(parts)}</body></html>"""
 
 # ─────────────────────────── CSS ───────────────────────────
-THEMES = {'ios': (390, 844, 2.7), 'android': (412, 915, 2.6), 'win': (1280, 800, 2)}
+THEMES = {'ios': (390, 844, 2.7), 'android': (412, 915, 2.6), 'win': (1280, 800, 2), 'web': (1440, 900, 2)}
 
 def css(theme='ios'):
     f = TPL / f"ui-{theme}.css"
@@ -355,7 +376,7 @@ def guide_html(app, shots_dir):
         qa = "".join(f'<div class="q"><h4>{q["q"]}</h4><p>{q["a"]}</p></div>' for q in app['faq'])
         parts.append(f'<div class="block faq"><h3>常见问题</h3>{qa}</div>')
     parts.append(f'''<div class="block end"><div class="big">{app.get("end_big","照着做一遍就行")}</div><p>{app.get("end_p","")}</p></div>''')
-    gc = GUIDE_CSS.replace('.imgbox img{width:600px;', '.imgbox img{width:940px;') if app.get('theme') == 'win' else GUIDE_CSS
+    gc = GUIDE_CSS.replace('.imgbox img{width:600px;', '.imgbox img{width:940px;') if app.get('theme') in ('win', 'web') else GUIDE_CSS
     return f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>{gc}</style></head><body>{"".join(parts)}</body></html>'
 
 def compose_guide(app, shots_dir, out_png):
@@ -446,8 +467,41 @@ h1{font-size:62px;line-height:1.14;font-weight:800;color:#111;letter-spacing:-.0
 .eitem .p{font-size:17px;color:#5c4a48;line-height:1.45}
 """
 
-def vpage(stage, tag, tip, land=False):
-    if land:
+VID_CSS_WEB = """
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:800px;font-family:"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif;overflow:hidden}
+.page{width:1280px;height:800px;position:relative;background:#fff}
+.stage{position:absolute;top:0;left:0;width:1280px;height:690px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(170deg,#eef2f9,#dfe5f1);overflow:hidden}
+.stage img{max-width:1244px;max-height:668px;width:auto;height:auto;border-radius:8px;
+  box-shadow:0 18px 48px rgba(14,26,48,.24)}
+.foot{position:absolute;bottom:0;left:0;width:1280px;height:110px;background:#fff;border-top:1px solid #E6E8EF;
+  display:flex;align-items:center;gap:26px;padding:0 52px}
+.tag{font-size:19px;font-weight:800;color:#0F62D9;letter-spacing:.05em;white-space:nowrap}
+.tip{font-size:23px;line-height:1.45;color:#1B1B1F;font-weight:500}
+.tip b{color:#0F62D9;font-weight:800}
+.tip i{color:#C23B2E;font-style:normal;font-weight:800}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;height:690px;padding:0 100px;text-align:center}
+h1{font-size:60px;line-height:1.14;font-weight:800;color:#111;letter-spacing:-.02em}
+.sub{font-size:24px;color:#5c5c66;margin-top:18px;line-height:1.5}
+.badges{display:flex;gap:14px;margin-top:30px}
+.badge{font-size:19px;color:#5c5c66;border:1.5px solid #D2D2D8;border-radius:100px;padding:9px 20px;font-weight:600}
+.plist,.endwrap{width:880px;display:flex;gap:16px;justify-content:center}
+.prow{flex:1;background:#F5F6FA;border-radius:14px;padding:20px 22px;text-align:left}
+.prow .nm{font-size:22px;font-weight:700;color:#1D1D1F}
+.prow .ds{font-size:18px;color:#6E6E73;margin-top:6px;line-height:1.4}
+.eitem{flex:1;background:#FFF5F4;border-left:7px solid #C23B2E;border-radius:0 12px 12px 0;padding:18px 22px;text-align:left}
+.eitem .h{font-size:20px;font-weight:800;color:#9B2318;margin-bottom:6px}
+.eitem .p{font-size:17px;color:#5c4a48;line-height:1.45}
+"""
+
+def vpage(stage, tag, tip, mode='port'):
+    if mode == 'web':
+        c = ' c' if 'class="center"' in stage else ''
+        return f"""<!doctype html><html><head><meta charset="utf-8"><style>{VID_CSS_WEB}</style></head>
+<body><div class="page{c}"><div class="stage">{stage}</div>
+<div class="foot"><div class="tag">{tag}</div><div class="tip">{tip}</div></div></div></body></html>"""
+    if mode == 'land':
         c = ' c' if 'class="center"' in stage else ''
         return f"""<!doctype html><html><head><meta charset="utf-8"><style>{VID_CSS_LAND}</style></head>
 <body><div class="page{c}"><div class="stage">{stage}</div>
@@ -481,15 +535,17 @@ def video_frames(app, shots_dir):
     return frames
 
 def compose_video(app, shots_dir, out_mp4, voice='zh-CN-XiaoxiaoNeural', rate='+4%'):
-    land = app.get('theme') == 'win'
-    VW, VH = (1280, 720) if land else (720, 1280)
+    theme = app.get('theme', 'ios')
+    if theme == 'win': MODE, VW, VH = 'land', 1280, 720
+    elif theme == 'web': MODE, VW, VH = 'web', 1280, 800
+    else: MODE, VW, VH = 'port', 720, 1280
     frames = video_frames(app, shots_dir)
     tmp = ROOT / '_vid'
     shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()
     htmls = []
     for i, (stage, tag, tip, voice_txt) in enumerate(frames):
         p = tmp / f'p{i+1}.html'
-        p.write_text(vpage(stage, tag, tip, land))
+        p.write_text(vpage(stage, tag, tip, MODE))
         htmls.append(p)
     body = f"""
 const p2 = await b.newPage({{ viewport: {{ width: {VW}, height: {VH} }}, deviceScaleFactor: 2 }});
@@ -598,11 +654,17 @@ footer{max-width:var(--maxw);margin:44px auto 0;padding:26px 22px 44px;border-to
 
 def build_site(app, shots_dir, site_dir, video_name, guide_name):
     from PIL import Image
-    land = app.get('theme') == 'win'
-    W_WEBP = 1160 if land else 760
-    IMG_ATTR = ('1280', '800', '1280/800') if land else ('760', '1645', '1053/2279')
-    SITE_VARS = (":root{--shotw:940px;--vidar:16/9;--vidw:460px}" if land
-                 else ":root{--shotw:390px;--vidar:9/16;--vidw:302px}")
+    theme = app.get('theme', 'ios')
+    land = theme in ('win', 'web')
+    if theme == 'web':
+        W_WEBP, IMG_ATTR = 1280, ('1440', '900', '1440/900')
+        SITE_VARS = ":root{--maxw:1120px;--shotw:1000px;--vidar:16/10;--vidw:520px}"
+    elif theme == 'win':
+        W_WEBP, IMG_ATTR = 1160, ('1280', '800', '1280/800')
+        SITE_VARS = ":root{--shotw:940px;--vidar:16/9;--vidw:460px}"
+    else:
+        W_WEBP, IMG_ATTR = 760, ('760', '1645', '1053/2279')
+        SITE_VARS = ":root{--shotw:390px;--vidar:9/16;--vidw:302px}"
     site = Path(site_dir); (site / 'img').mkdir(parents=True, exist_ok=True)
     for st in app.get('steps', []):
         sid = st.get('screen')
@@ -619,7 +681,8 @@ def build_site(app, shots_dir, site_dir, video_name, guide_name):
         first = next((s.get('screen') for s in app.get('steps', []) if s.get('screen')), None)
         if first and (Path(shots_dir) / f'{first}.png').exists():
             Image.open(Path(shots_dir) / f'{first}.png').convert('RGB').resize(
-                (1280, 720) if land else (720, 1280), Image.LANCZOS).save(pfile, 'JPEG', quality=88)
+                (1280, 800) if theme == 'web' else ((1280, 720) if theme == 'win' else (720, 1280)),
+                Image.LANCZOS).save(pfile, 'JPEG', quality=88)
     for f, nm in [(video_name, 'video.mp4'), (guide_name, 'guide.png')]:
         if f and Path(f).exists(): shutil.copy(f, site / nm)
 

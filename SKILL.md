@@ -116,7 +116,7 @@ tk deploy out/mytut/site --project my-proj # 上线（项目不存在会自动�
 | TTS 报 SSL | 没加 `PYTHONPATH=~/.config/tourwright-tts` |
 | 部署报项目不存在 | 用 `tk deploy`，它会自动创建 |
 
-## 多端主题（iOS / Android / Windows）
+## 多端主题（iOS / Android / Windows / Web）
 
 `app.json` 里加 `"theme": "android"` 即可切换皮肤，其余字段完全不变：
 
@@ -125,6 +125,7 @@ tk deploy out/mytut/site --project my-proj # 上线（项目不存在会自动�
 | ios（默认） | 390×844 | templates/ui.css | 蓝渐变导航、iOS 开关、四 tab |
 | android | 412×915 | templates/ui-android.css | Material 3：状态栏时间在左、App Bar、圆角 16 卡片、M3 开关、pill 导航 |
 | win | 1280×800 | templates/ui-win.css | Windows 桌面：标题栏（− □ ×）+ 92px 左侧功能栏 + 双列卡片；视频自动转 1280×720 横版 |
+| web | 1440×900 | templates/ui-web.css | 浏览器窗口：标签栏 + 前进后退刷新 + 地址栏 + 头像；视频 1280×800「上图下字幕条」横版；长图图宽 1000、站点容器 1120px |
 
 图片、长图宽度、视频尺寸由 `THEMES` 自动换算，长图/视频/站点代码无需改。
 
@@ -154,5 +155,22 @@ tk deploy out/mytut/site --project my-proj # 上线（项目不存在会自动�
 | `examples/demo/app.json` | ios | AnyNote 同步设置，5 步，回归用 |
 | `examples/android/app.json` | android | Clash Meta for Android 导入订阅，8 步（含 html 逃生舱画主界面、alert 做 VPN 弹窗） |
 | `examples/desktop/app.json` | win | Clash Verge Rev 导入订阅，7 步（含侧栏自定义、card span、html 画首页四卡） |
+| `examples/web/app.json` | web | Gmail 注册，8 步（含浏览器 chrome 自动生成、`.gpage.top` 顶部对齐表单页、html 画登录页与表单） |
+
+### Web（web）写法要点
+
+`nav` 只填 `title`（标签名）与 `url`（地址栏域名），浏览器 chrome 由 `nav_bar()` 自动渲染，不要自己画：
+
+```json
+{ "theme": "web",
+  "screens": { "s1": { "nav": { "title": "Gmail", "url": "mail.google.com" },
+    "body": [ { "html": "<div class='gpage'><div class='gcard'>…</div></div>" } ] } } }
+```
+
+- 网页没有 statusbar，`nav` 内部固定占 84px（标签栏 40 + 地址栏 44），`.body` 自动从 84px 起
+- `.gpage` 居中（登录页那种单卡片），`.gpage.top` 顶部对齐 54px（Google 账号表单那种）
+- 表单件：`.gcard` 容器、`.gtitle/.gsub` 标题、`.gfield`（内含 `.lbl` 浮动标签 + `.val` + `.ph` 占位 + `.tail` 后缀/箭头）、`.gbtn` 主按钮、`.glink` 文字链、`.gfoot` 底部左右按钮、`.gbar`+`i` 进度条、`.gpick` 选项卡、`.gsug` 建议行、`.gterms` 条款框、`.gchk`+`.gbox` 勾选
+- 焦点框用 `.gfield.focus`（蓝边 + 蓝标签）
+- 全部内容用 `html` 逃生舱写，因为网页布局差异大，走 DSL 卡片反而更慢
 
 安卓/桌面这类「主界面不是标准列表」的 App，主界面用 `{"html": "..."}` 手写内联样式，列表页仍走 DSL。`alert` 必须放在 screen 顶层，不要塞进 `body` 数组（会被忽略）。

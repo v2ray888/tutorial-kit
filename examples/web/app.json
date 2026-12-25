@@ -1,0 +1,148 @@
+{
+  "slug": "gmail",
+  "theme": "web",
+  "app": "Gmail 注册",
+  "seo_title": "Gmail 怎么注册：网页版 8 步走完（2026 实测流程）",
+  "seo_desc": "在电脑浏览器里注册 Gmail 的完整流程：打开网址、选个人用途、填姓名生日、挑用户名、设密码、手机验证、同意条款，附 6 条避坑提醒。",
+  "back_link": "../",
+  "hero": {
+    "kicker": "网页实操 · 电脑浏览器",
+    "title_lines": ["Gmail 注册", "从打开网址到能收信"],
+    "sub_lines": ["浏览器里的 8 步，每一步都能对上画面", "Chrome / Edge 通用，电脑操作更快"],
+    "chips": ["8 步", "约 4 分钟", "免费", "电脑浏览器"]
+  },
+  "prepare_title": "开始之前先确认两件事",
+  "prepare_lead": "这两件不确定，中途最容易卡住。",
+  "prepare": [
+    { "t": "一个能收短信的手机号", "d": "Google 大概率会要一次验证，用能立刻收到码的号" },
+    { "t": "网络要能打开 accounts.google.com", "d": "页面转圈或提示无法访问，是网络问题，不是操作问题" }
+  ],
+  "prepare_tip": "手机号要能收码，<b>网络要先能打开页面</b>。",
+  "prepare_voice": "开始之前先确认两件事。第一，准备一个能马上收到短信的手机号，谷歌大概率会要一次验证。第二，先确认你的网络能打开 accounts.google.com，如果页面一直转圈，那是网络问题，不是操作问题。",
+  "screens": {
+    "s1": {
+      "nav": { "title": "Gmail", "url": "mail.google.com" },
+      "body": [
+        { "html": "<div class='gpage'><div class='gcard' style='width:448px'><div class='glogo' style='justify-content:center'><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div><div class='gtitle' style='text-align:center;margin-top:22px;font-size:22px'>登录</div><div class='gsub' style='text-align:center'>使用您的 Google 账号</div><div class='gfield' style='margin-top:36px'><span class='ph'>电子邮件地址或电话号码</span></div><div style='margin-top:13px;font-size:13px;color:#1a73e8'>忘记了电子邮件地址？</div><div style='display:flex;justify-content:space-between;align-items:center;margin-top:36px'><span style='color:#1a73e8;font-size:14px;font-weight:500'>创建账号</span><span class='gbtn'>下一步</span></div><div class='gnote' style='margin-top:36px;color:#5F6368'>不是您的计算机？请使用访客模式进行私密浏览。<span style='color:#1a73e8'>了解详情</span></div></div></div>" }
+      ]
+    },
+    "s2": {
+      "nav": { "title": "创建 Google 账号", "url": "accounts.google.com" },
+      "body": [
+        { "html": "<div class='gpage top'><div class='gcard'><div class='gtitle'>创建 Google 账号</div><div class='gsub'>您要使用这个账号做什么？</div><div class='gpick'><svg class='ic' viewBox='0 0 24 24' fill='none' stroke='#5F6368' stroke-width='1.7'><circle cx='12' cy='8' r='3.6'/><path d='M4.5 20a7.5 7.5 0 0 1 15 0'/></svg><div><div class='t1'>个人用途</div><div class='t2'>给自己用，收发邮件、看视频、存照片</div></div></div><div class='gpick'><svg class='ic' viewBox='0 0 24 24' fill='none' stroke='#5F6368' stroke-width='1.7'><circle cx='9' cy='9' r='3.2'/><circle cx='17' cy='11' r='2.4'/><path d='M2.6 19.4a6.4 6.4 0 0 1 12.8 0M16 19.4a4.6 4.6 0 0 0 5.4-3.6'/></svg><div><div class='t1'>为我的孩子创建</div><div class='t2'>由家长管理，受 Family Link 监管</div></div></div><div class='gpick'><svg class='ic' viewBox='0 0 24 24' fill='none' stroke='#5F6368' stroke-width='1.7'><rect x='3' y='7.5' width='18' height='12.5' rx='2.2'/><path d='M8.6 7.5V6a1.6 1.6 0 0 1 1.6-1.6h3.6A1.6 1.6 0 0 1 15.4 6v1.5'/></svg><div><div class='t1'>工作或业务用途</div><div class='t2'>给团队或公司用，可绑定自有域名</div></div></div><div class='gnote' style='margin-top:22px'>选错也能改，只是后面的默认项不同。大多数人选<b style='color:#202124'>个人用途</b>。</div></div></div>" }
+      ]
+    },
+    "s3": {
+      "nav": { "title": "创建 Google 账号", "url": "accounts.google.com" },
+      "body": [
+        { "html": "<div class='gpage top'><div class='gcard'><div class='gtitle'>创建您的 Google 账号</div><div class='gbar' style='margin-top:22px'><i style='width:25%'></i></div><div style='display:flex;gap:16px;margin-top:30px'><div class='gfield focus' style='flex:1;margin-top:0'><span class='lbl'>姓氏</span><span class='val'>陈</span></div><div class='gfield focus' style='flex:1;margin-top:0'><span class='lbl'>名字</span><span class='val'>海</span></div></div><div class='gnote' style='padding:0;margin-top:14px'>这个名字会显示在你发出的每封邮件上，也会成为 Google 全家桶的显示名。</div><div class='gfoot'><span class='glink'>改用无痕模式</span><span class='gbtn'>下一步</span></div></div></div>" }
+      ]
+    },
+    "s4": {
+      "nav": { "title": "创建 Google 账号", "url": "accounts.google.com" },
+      "body": [
+        { "html": "<div class='gpage top'><div class='gcard'><div class='gtitle'>创建您的 Google 账号</div><div class='gbar' style='margin-top:22px'><i style='width:50%'></i></div><div class='gsub'>出生日期和性别</div><div style='display:flex;gap:12px;margin-top:26px'><div class='gfield focus' style='flex:1.2;margin-top:0'><span class='lbl'>年份</span><span class='val'>1981</span><span class='tail'>▾</span></div><div class='gfield focus' style='flex:1;margin-top:0'><span class='lbl'>月份</span><span class='val'>1 月</span><span class='tail'>▾</span></div><div class='gfield focus' style='flex:1;margin-top:0'><span class='lbl'>日期</span><span class='val'>1 日</span><span class='tail'>▾</span></div></div><div style='margin-top:18px'><div class='gfield focus' style='margin-top:0'><span class='lbl'>性别</span><span class='val'>男</span><span class='tail'>▾</span></div></div><div class='gnote' style='padding:0;margin-top:16px'>生日和性别会用于账号恢复与内容推荐，注册后可在账号设置里修改。</div><div class='gfoot'><span class='glink'>上一步</span><span class='gbtn'>下一步</span></div></div></div>" }
+      ]
+    },
+    "s5": {
+      "nav": { "title": "创建 Google 账号", "url": "accounts.google.com" },
+      "body": [
+        { "html": "<div class='gpage top'><div class='gcard'><div class='gtitle'>选择您的 Gmail 地址</div><div class='gbar' style='margin-top:22px'><i style='width:75%'></i></div><div class='gfield focus' style='margin-top:30px'><span class='lbl'>用户名</span><span class='val'>chenhai1981</span><span class='tail' style='color:#202124'>@gmail.com</span></div><div class='gnote' style='padding:0;margin-top:14px'>只能用字母、数字和英文句点。<b style='color:#202124'>全球唯一</b>，被占用就得换。</div><div style='margin-top:16px;border:1px solid #DADCE0;border-radius:8px;overflow:hidden'><div class='gsug'><span style='color:#1a73e8;font-weight:600'>chenhai.1981</span><span class='s'>可用</span></div><div class='gsug' style='border-top:1px solid #F1F3F4'><span style='color:#1a73e8;font-weight:600'>chenhai81</span><span class='s'>可用</span></div><div class='gsug' style='border-top:1px solid #F1F3F4'><span style='color:#1a73e8;font-weight:600'>haichen1981</span><span class='s'>可用</span></div></div><div class='gfoot'><span class='glink'>上一步</span><span class='gbtn'>下一步</span></div></div></div>" }
+      ]
+    },
+    "s6": {
+      "nav": { "title": "创建 Google 账号", "url": "accounts.google.com" },
+      "body": [
+        { "html": "<div class='gpage top'><div class='gcard'><div class='gtitle'>创建密码</div><div class='gbar' style='margin-top:22px'><i style='width:100%'></i></div><div class='gfield focus' style='margin-top:30px'><span class='lbl'>密码</span><span class='val' style='letter-spacing:2px'>••••••••••••</span><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='#5F6368' stroke-width='1.7'><path d='M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z'/><circle cx='12' cy='12' r='2.6'/></svg></div><div style='display:flex;gap:14px;align-items:center;margin-top:14px'><div class='gbar' style='flex:1;height:5px'><i style='width:100%;background:#34A853'></i></div><span style='font-size:12.5px;color:#34A853;font-weight:500'>强密码</span></div><div class='gfield' style='margin-top:22px'><span class='ph'>确认密码</span></div><div class='gnote' style='padding:0;margin-top:14px'>至少 8 位，混用大小写字母、数字和符号。别用生日、手机号或 qwerty 这类。</div><div class='gfoot'><span class='glink'>上一步</span><span class='gbtn'>下一步</span></div></div></div>" }
+      ]
+    },
+    "s7": {
+      "nav": { "title": "验证您的电话号码", "url": "accounts.google.com" },
+      "body": [
+        { "html": "<div class='gpage top'><div class='gcard'><div class='gtitle'>验证您的电话号码</div><div class='gsub'>Google 会向此号码发送一个 6 位验证码，用于确认是本人操作。</div><div style='display:flex;gap:12px;margin-top:32px'><div class='gfield' style='flex:0 0 148px;margin-top:0'><span class='val'>中国 (+86)</span><span class='tail'>▾</span></div><div class='gfield focus' style='flex:1;margin-top:0'><span class='lbl'>手机号</span><span class='val'>138 0000 0000</span></div></div><div class='gnote' style='padding:0;margin-top:16px'>这个号码之后可以用于找回密码和两步验证，不会公开显示。</div><div style='margin-top:20px;border:1px solid #DADCE0;border-radius:8px;padding:16px 18px;font-size:13px;color:#3C4043;line-height:1.7'><b style='color:#202124'>收不到验证码？</b><br>· 等 60 秒再点「重新发送」<br>· 换一条短信通道（语音验证）<br>· 虚拟号、接码平台大概率被拒</div><div class='gfoot'><span class='glink'>跳过</span><span class='gbtn'>下一步</span></div></div></div>" }
+      ]
+    },
+    "s8": {
+      "nav": { "title": "隐私权和条款", "url": "accounts.google.com" },
+      "body": [
+        { "html": "<div class='gpage top'><div class='gcard'><div class='gtitle' style='font-size:22px'>隐私权和条款</div><div class='gsub' style='font-size:13.5px'>要创建账号，您需要同意以下条款。</div><div class='gterms'><b>Google 服务条款</b><br>当您使用我们的服务时，即表示您同意本条款。请花时间完整阅读。<br><br>1. 您对账号下发生的活动负责，请妥善保管密码。<br>2. 我们会依据《隐私权政策》处理您的信息，用于提供、维护和改进服务。<br>3. 部分服务会展示个性化内容与广告，您可以在账号设置中调整。<br>4. 您不得利用本服务从事违法活动，或干扰他人正常使用。<br>5. 若您所在地区有单独的条款或年龄限制，以其为准。<br><br>……（此处需要滚动到最底部，右侧滚动条已经到底）</div><div class='gchk'><span class='gbox'><svg viewBox='0 0 24 24'><path d='M4 12.5l5.2 5.2L20 6.8'/></svg></span><span>我同意 Google 服务条款和隐私权政策</span></div><div class='gfoot'><span class='glink'>上一步</span><span class='gbtn'>创建账号</span></div></div></div>" }
+      ]
+    }
+  },
+  "steps": [
+    { "n": "01", "screen": "s1", "title": "先打开登录页，找「创建账号」", "tag": "起点",
+      "cap": "mail.google.com 登录页，左下角「创建账号」是入口",
+      "lead": "先进 mail.google.com（或直接 gmail.com），出来的是登录页。别去找注册按钮——入口在左下角那行小字。",
+      "points": ["地址栏输入 <b>mail.google.com</b> 回车", "登录框下面那行 <b>「创建账号」</b> 就是入口，很容易看漏", "不要在这里输旧账号，我们没有旧账号"],
+      "warn": "页面转圈、报「无法访问此网站」，是网络没通，换网络或换时段再来，别反复点。",
+      "tip": "入口是登录框下方那行小字 <b>创建账号</b>。",
+      "voice": "先在浏览器地址栏打开 mail 点 google 点 com，出来的就是登录页。很多人在这一页找不到注册入口，它不在按钮上，是登录框下面那一行蓝色小字，写着创建账号。点它。如果页面一直转圈打不开，那是网络问题，先解决网络。" },
+    { "n": "02", "screen": "s2", "title": "选「个人用途」", "tag": "选择",
+      "cap": "三种用途：个人、给孩子、工作或业务",
+      "lead": "点创建账号后会先问用途。这一步只影响后面的默认选项，不影响能不能注册。",
+      "points": ["<b>个人用途</b>：绝大多数人选这个", "<b>为我的孩子创建</b>：要走家长监管，需要额外验证", "<b>工作或业务用途</b>：会引导你去 Workspace，不是免费 Gmail"],
+      "warn": "选了「工作或业务用途」会被带到付费的 Google Workspace 页面，<strong>和免费 Gmail 不是一回事</strong>，想免费就回退选个人用途。",
+      "tip": "想要免费 Gmail，就选 <b>个人用途</b>。",
+      "voice": "点创建账号之后，第一步不是填表，而是先问你用途。这里有三个选项。个人用途是绝大多数人要选的。给孩子创建要走家长监管。工作或业务用途会把你带到付费的 Workspace，那和免费 Gmail 不是一回事，想免费就选个人用途。" },
+    { "n": "03", "screen": "s3", "title": "填姓名", "tag": "填表",
+      "cap": "姓氏和名字两个框，会显示在发出的邮件上",
+      "lead": "姓氏在前、名字在后。这个名字会显示在你发出的每封邮件上，写真实姓名或常用称呼都行。",
+      "points": ["中文界面是 <b>姓氏 + 名字</b> 两个框", "之后可以在账号设置里改，不算关键信息", "填完看顶部进度条，现在是第一段"],
+      "tip": "名字会显示在<b>你发出的每封邮件</b>上，别乱填。",
+      "voice": "接下来填姓名。中文界面是姓氏和名字两个框，姓氏在前。注意这个名字会显示在你发出的每一封邮件上，收件人看到的就是它，所以别随手乱填。填完点下一步。" },
+    { "n": "04", "screen": "s4", "title": "生日和性别", "tag": "填表",
+      "cap": "年份、月份、日期三个下拉，加性别",
+      "lead": "三个下拉分别选年月日。生日用来判断年龄合规和账号找回，之后可以改。",
+      "points": ["未满 13 岁会被要求走家长流程", "年份下拉要往下翻很久，直接按键盘输数字更快", "性别选「不愿透露」也完全可以"],
+      "tip": "年份下拉很长，<b>直接用键盘打数字</b>跳过去。",
+      "voice": "然后是出生日期和性别。三个下拉分别是年、月、日。年份那个列表特别长，一个个翻很痛苦，直接点开之后用键盘敲年份数字就能跳过去。生日主要用来判断年龄合规，性别选不愿透露也没问题。" },
+    { "n": "05", "screen": "s5", "title": "挑一个没被占用的用户名", "tag": "关键一步",
+      "cap": "用户名 + @gmail.com，下面会自动给三个备选",
+      "lead": "这里填的就是你的邮箱地址前半段。只能用字母、数字和英文句点，全球唯一。",
+      "points": ["填完如果被占用，下面会出现 <b>三个可用备选</b>", "点备选直接采用，比自己改快", "<b>英文句点</b>可以用，但开头结尾不能是点"],
+      "warn": "句点不影响收信：<strong>chen.hai 和 chenhai 会被当成同一个地址</strong>。所以别指望靠加点区分两个人。",
+      "tip": "被占用就看<b>下面给的三个备选</b>，点一下就用。",
+      "voice": "这一步最关键，填的就是你以后邮箱地址的前半段。只能用字母数字和英文句点，而且全球唯一。填一个试试，如果被占用，它下面会自动给出三个可用的备选，直接点一个就填进去了，比自己改快得多。还要注意一点，英文句点不影响收信，带点和不带点会被当成同一个地址。" },
+    { "n": "06", "screen": "s6", "title": "设一个强密码", "tag": "密码",
+      "cap": "密码 + 确认密码，下面有强度条",
+      "lead": "至少 8 位，最好混用大小写、数字和符号。下面那条进度条会实时告诉你强度。",
+      "points": ["8 位是<b>下限</b>，不是推荐值", "别用生日、手机号、qwerty、123456", "这个密码同时是 YouTube、云端硬盘的密码"],
+      "warn": "密码一旦忘了，找回要靠第 07 步那个手机号。<strong>两步都跳过 = 账号基本找不回</strong>。",
+      "tip": "密码是<b>整个 Google 账号</b>的密码，不只是邮箱。",
+      "voice": "然后是设密码。至少八位，最好大小写字母、数字、符号混着来，下面那条进度条会实时显示强度。八位只是下限。别用生日、手机号或者键盘顺序。记住这个密码是整个谷歌账号的密码，邮箱、油管、云盘都用它。" },
+    { "n": "07", "screen": "s7", "title": "手机验证，能过就过", "tag": "验证",
+      "cap": "手机号 + 区号，会发 6 位验证码",
+      "lead": "大部分情况会要求验证手机号。填能收短信的号，等 6 位码。",
+      "points": ["区号默认可能不是 +86，先确认一遍", "收不到就等 <b>60 秒</b>再点重新发送", "有些地区会提供「跳过」，能跳就跳"],
+      "warn": "接码平台、虚拟号段、一次性号码大概率被拒，而且可能连累整个注册流程。用自己常用的号。",
+      "tip": "用自己常用的号，<b>接码平台大概率被拒</b>。",
+      "voice": "接下来多数情况会要求验证手机号。先确认区号是不是加八六，然后填号码，等六位验证码。收不到就等六十秒再点重新发送，或者切换到语音验证。有些地区会直接给一个跳过按钮，能跳就跳。千万不要用接码平台或者虚拟号，大概率被拒，还可能把整个注册流程搞挂。" },
+    { "n": "08", "screen": "s8", "title": "读完条款，勾选，创建", "tag": "最后一步",
+      "cap": "条款必须滚到底，勾选后才能点「创建账号」",
+      "lead": "最后一页是服务条款。必须把内容滚到最底部，勾选框才能点上，然后创建账号。",
+      "points": ["滚到底 → 勾选 → <b>创建账号</b> 才亮起", "不勾选按钮是灰的，这是设计如此", "创建成功后会自动进收件箱，会收到几封欢迎邮件"],
+      "warn": "如果卡在这一步一直转圈，多半是被风控了。<strong>换网络、换时段、换设备重来</strong>，别连续试十几次。",
+      "tip": "滚到底 → 勾选 → 按钮才亮。",
+      "voice": "最后一页是隐私权和条款。必须把内容一直滚到最底部，下面的勾选框才能点。勾上之后创建账号的按钮才会变成可点状态。点下去，创建成功就会直接进收件箱，里面会有几封欢迎邮件。如果这一步一直转圈，多半是被风控了，换网络换时段再来。" }
+  ],
+  "reminders": [
+    { "t": "入口不是按钮，是登录框下面那行小字", "d": "第一次注册的人十个有八个在登录页找不到「创建账号」。" },
+    { "t": "「工作用途」会带你去付费产品", "d": "Google Workspace 是收费的，免费 Gmail 只有「个人用途」这一条路。" },
+    { "t": "用户名和密码决定这个账号能不能找回", "d": "用户名全球唯一、句点不区分；密码忘了只能靠手机号，两个都别糊弄。" }
+  ],
+  "end_tag": "三条比教程更重要",
+  "end_tip": "记住这三条，能省掉 90% 的失败重来。",
+  "end_voice": "最后三条比教程本身更重要。第一，创建账号的入口不是按钮，是登录框下面那行小字。第二，工作用途会带你去付费产品，免费 Gmail 只有个人用途。第三，用户名和密码决定这个账号以后能不能找回，两个都别糊弄。",
+  "faq": [
+    { "q": "一直提示「此电话号码无法用于验证」？", "a": "换一个真实在用的手机号，或者换网络环境再试。接码平台和虚拟号段基本都会被拒。" },
+    { "q": "用户名全被占用了怎么办？", "a": "加年份、加英文句点、换拼音顺序。点它给的三个备选最快，别自己一位位试。" },
+    { "q": "注册完能直接用 Gmail 收发国内邮件吗？", "a": "能收能发，但国内邮箱对 Gmail 的到达率不稳定，重要邮件建议同时抄送一份。" },
+    { "q": "注册流程和截图不一样？", "a": "Google 会按地区、设备、风控情况调整步骤，比如某些地区没有手机验证、某些多了验证码。主线不变。" }
+  ],
+  "cover_tag": "开始之前",
+  "cover_tip": "浏览器里 <b>8 步</b>，从空白到能收信。",
+  "cover_voice": "在电脑浏览器里注册 Gmail，从打开网址到能收信，一共八步。",
+  "end_big": "到这一步就有邮箱了",
+  "end_p": "收件箱能打开、能发出去，就算完成。剩下的都是设置项。",
+  "footer": "本教程为界面复刻演示，Google 会按地区与风控情况调整流程，实际操作请以你看到的页面为准。"
+}
