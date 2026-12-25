@@ -1,0 +1,8 @@
+out/
+_blocks/
+_vid/
+_build_*.html
+node_modules/
+*.mp3
+__pycache__/
+.wrangler/

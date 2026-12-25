@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tutorial-kit": {
+      "command": "node",
+      "args": ["/home/user/Doubao/chats/38461449796784386/tutorial-kit/mcp/server.mjs"]
+    }
+  }
+}

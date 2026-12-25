@@ -1,0 +1,102 @@
+# tutorial-kit
+
+把一份 `app.json` 变成 **教程长图 + 竖版配音视频 + 静态站**，一条命令。
+
+不是截图拼贴，不是 AI 生图 —— 界面图是从 JSON 描述渲染出来的（HTML/CSS + SVG，playwright 截图），所以改一行文案、重跑一次就出新片。
+
+```
+app.json ──▶ 界面图 1053×2279 ──▶ 长图 1080 宽
+                            ├──▶ 视频 720×1280（edge-tts 配音 + ffmpeg）
+                            └──▶ 静态站 ──▶ Cloudflare Pages
+```
+
+## 安装
+
+```bash
+git clone <repo> tutorial-kit && cd tutorial-kit
+pip install edge-tts pillow
+npm i playwright-core            # 或全局：npm i -g playwright-core
+sudo apt install ffmpeg chromium fonts-noto-cjk    # 其他系统见下
+python3 tk.py doctor             # 自检，全绿才能跑
+```
+
+macOS：`brew install ffmpeg` + `npx playwright install chromium`，中文字体自带。
+Docker：`docker build -t tk . && docker run --rm -v $PWD:/w tk tk doctor`
+
+## 3 分钟出第一份
+
+```bash
+python3 tk.py init demo && cd demo
+# 改 app.json：标题、步骤、要点、口播稿
+python3 tk.py all app.json
+open out/demo/site/index.html
+```
+
+产物：
+
+```
+out/demo/
+├── screens/          # 每屏 PNG，1053×2279
+├── demo-guide.png    # 长图
+├── demo.mp4          # 竖版视频
+└── site/             # 静态站（index.html + video + img/*.webp）
+```
+
+## 上线
+
+```bash
+export CLOUDFLARE_API_TOKEN=xxx
+export CLOUDFLARE_ACCOUNT_ID=yyy
+python3 tk.py deploy out/demo/site --project my-tutorial
+```
+
+项目不存在会自动创建，返回 `https://<hash>.<project>.pages.dev`。
+
+## 给别的 AI 用（MCP）
+
+零依赖 stdio 服务器，8 个工具：
+
+```json
+{
+  "mcpServers": {
+    "tutorial-kit": { "command": "node", "args": ["/绝对路径/tutorial-kit/mcp/server.mjs"] }
+  }
+}
+```
+
+挂上之后可以直接说「把这个 App 做成教程」，模型会自己调 `tk_init` → 填 `app.json` → `tk_all` → `tk_deploy`。
+配合仓库根目录的 `SKILL.md`（把 SKILL.md 放进模型的 skills 目录）效果最好 —— 工具是手，说明书才是手艺。
+
+## 屏幕 DSL 速查
+
+```jsonc
+{"nav":{"title":"某App","left":"gear","right":"plus"},"tab":0,
+ "body":[
+   {"card":[{"icon":"cloud","label":"云同步","toggle":true},
+            {"label":"同步间隔","value":"手动","chev":true}]},
+   {"ghead":"高级"},
+   {"note":"灰色说明"},
+   {"empty":{"t":"暂无节点","s":"点右上角 +"}}
+ ]}
+```
+
+行类型：开关 / 值+箭头 / 红框高亮 / 标题+提示 / 节点行 / 订阅行 / 单选行。
+图标与国旗内置；不够用写 `html` 逃生舱，别硬凑。完整字段见 `SKILL.md`。
+
+## 已知边界
+
+- 界面是**近似复刻**，不是像素级还原；要 1:1 得用真机截图。
+- 复杂自定义屏（App Store 页、扫码页）走 `html` 逃生舱，这部分由模型现写。
+- 视频是「静帧 + 配音 + 淡入淡出」，没有运镜和光标动画。
+- 依赖 playwright + chromium，纯 Serverless（CF Workers）跑不了，需要容器或本机。
+
+## 目录
+
+```
+tk.py               CLI 全部逻辑（单文件，无外部框架依赖）
+templates/ui.css    界面组件样式（390×844 画布）
+examples/demo/      可直接跑的示例数据
+mcp/server.mjs      零依赖 MCP 服务器
+SKILL.md            给模型看的说明书
+Dockerfile          含 chromium + ffmpeg + 中文字体
+```
