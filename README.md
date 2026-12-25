@@ -110,4 +110,16 @@ python3 tk.py all examples/demo/app.json        # iOS
 # app.json 加 "theme": "android" 后同一命令即出安卓版
 ```
 
-Windows 桌面端窗口是横版（1280×800），需要单独的窗口皮肤与 1280×720 横版视频变体，尚未内置。
+Windows 桌面端也已内置（`"theme": "win"`）：
+
+```bash
+python3 tk.py all examples/desktop/app.json      # Clash Verge Rev 7 步，1280×800 窗口
+```
+
+窗口皮肤含标题栏（− □ ×）、92px 左侧功能栏、双列卡片；长图图宽 940、视频自动转 1280×720 横版、站点视频 16:9。三套皮肤共用同一份 app.json 字段，切 `theme` 即可。
+
+| theme | 画布 | 视频 | 长图图宽 |
+|---|---|---|---|
+| ios | 390×844 | 720×1280 | 600 |
+| android | 412×915 | 720×1280 | 600 |
+| win | 1280×800 | 1280×720 | 940 |

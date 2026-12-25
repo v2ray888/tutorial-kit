@@ -1,0 +1,658 @@
+{
+  "slug": "clashverge",
+  "theme": "win",
+  "app": "Clash Verge Rev",
+  "seo_title": "Clash Verge Rev Windows 怎么用：导入订阅 7 步（2026 实测）",
+  "seo_desc": "Clash Verge Rev 在 Windows 上从零到能用的完整流程：下载、导入订阅、激活、选节点测延迟、打开系统代理，附 7 条避坑提醒。",
+  "back_link": "../",
+  "hero": {
+    "kicker": "WINDOWS 桌面端实操",
+    "title_lines": [
+      "Clash Verge Rev",
+      "导入订阅到能用"
+    ],
+    "sub_lines": [
+      "装好之后最关键的三步：粘贴订阅链接 · 激活配置 · 打开系统代理",
+      "Win10 / Win11 通用，7 步走完"
+    ],
+    "chips": [
+      "7 步",
+      "约 4 分钟",
+      "免费开源",
+      "Win10/11"
+    ]
+  },
+  "prepare_title": "开始之前先备齐",
+  "prepare_lead": "少一样都会卡在某一步。",
+  "prepare": [
+    {
+      "t": "订阅链接",
+      "d": "从机场后台复制的那串 https://... ，末尾带 token"
+    },
+    {
+      "t": "V2 版安装包",
+      "d": "认准 .exe 结尾的 setup，旧版 Clash Verge 已停止维护"
+    }
+  ],
+  "prepare_tip": "两样东西：<b>订阅链接</b> 和 <b>安装包</b>。",
+  "prepare_voice": "开始之前先准备两样东西。第一是订阅链接，就是机场后台给你的那串以 https 开头的地址，末尾带 token。第二是 Clash Verge Rev 的安装包，认准 exe 结尾的 setup 版本。",
+  "screens": {
+    "s1": {
+      "nav": {
+        "title": "首页",
+        "right": "gear"
+      },
+      "tab": {
+        "active": 0,
+        "items": [
+          [
+            "home",
+            "首页"
+          ],
+          [
+            "rocket",
+            "代理"
+          ],
+          [
+            "folder",
+            "订阅"
+          ],
+          [
+            "globe",
+            "连接"
+          ],
+          [
+            "wave",
+            "规则"
+          ],
+          [
+            "clock",
+            "日志"
+          ],
+          [
+            "speed",
+            "测试"
+          ],
+          [
+            "gear",
+            "设置"
+          ]
+        ]
+      },
+      "body": [
+        {
+          "html": "<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%\"><div style=\"background:#fff;border:1px solid #E8E8EC;border-radius:10px;padding:16px 20px;min-height:300px;display:flex;flex-direction:column\"><div style=\"font-size:13px;color:#6A6A72;font-weight:600\">订阅</div><div style=\"flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px\"><div style=\"width:42px;height:42px;border-radius:50%;background:#EAF1FE;display:flex;align-items:center;justify-content:center;color:#0F62D9;font-size:23px;line-height:1\">+</div><div style=\"font-size:14px;font-weight:600;color:#1B1B1F\">导入订阅</div><div style=\"font-size:12px;color:#8E8E96\">点击导入订阅链接</div></div></div><div style=\"background:#fff;border:1px solid #E8E8EC;border-radius:10px;padding:16px 20px;min-height:300px;display:flex;flex-direction:column\"><div style=\"font-size:13px;color:#6A6A72;font-weight:600\">当前节点</div><div style=\"flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:#A8A8B0\">暂无激活的代理节点</div></div><div style=\"background:#fff;border:1px solid #E8E8EC;border-radius:10px;padding:16px 20px;min-height:300px;display:flex;flex-direction:column\"><div style=\"font-size:13px;color:#6A6A72;font-weight:600;margin-bottom:14px\">网络设置</div><div style=\"display:flex;align-items:center;justify-content:space-between;font-size:13.5px;color:#1B1B1F;padding:7px 0;border-top:1px solid #F2F2F5\"><span>系统代理</span><span style=\"font-size:12px;color:#8E8E96\">已关闭</span></div><div style=\"display:flex;align-items:center;justify-content:space-between;font-size:13.5px;color:#1B1B1F;padding:7px 0;border-top:1px solid #F2F2F5\"><span>虚拟网卡 TUN</span><span style=\"font-size:12px;color:#8E8E96\">已关闭</span></div><div style=\"margin-top:12px;font-size:11.5px;color:#C23B2E;background:#FDF3F1;border-radius:5px;padding:6px 10px\">系统代理已关闭，建议大多数用户打开</div></div><div style=\"background:#fff;border:1px solid #E8E8EC;border-radius:10px;padding:16px 20px;min-height:300px;display:flex;flex-direction:column\"><div style=\"font-size:13px;color:#6A6A72;font-weight:600;margin-bottom:14px\">代理模式</div><div style=\"display:flex;gap:8px\"><span style=\"flex:1;text-align:center;padding:8px 0;border-radius:6px;background:#0F62D9;color:#fff;font-size:10.5px;font-weight:600\">规则</span><span style=\"flex:1;text-align:center;padding:8px 0;border-radius:6px;background:#F3F4F6;color:#5A5A62;font-size:10.5px\">全局</span><span style=\"flex:1;text-align:center;padding:8px 0;border-radius:6px;background:#F3F4F6;color:#5A5A62;font-size:10.5px\">直连</span></div><div style=\"margin-top:12px;font-size:10.5px;color:#8E8E96;line-height:1.55\">规则：按配置分流<br>全局：全部走节点<br>直连：不走代理</div></div></div>"
+        }
+      ]
+    },
+    "s2": {
+      "nav": {
+        "title": "订阅",
+        "right": "plus"
+      },
+      "tab": {
+        "active": 2,
+        "items": [
+          [
+            "home",
+            "首页"
+          ],
+          [
+            "rocket",
+            "代理"
+          ],
+          [
+            "folder",
+            "订阅"
+          ],
+          [
+            "globe",
+            "连接"
+          ],
+          [
+            "wave",
+            "规则"
+          ],
+          [
+            "clock",
+            "日志"
+          ],
+          [
+            "speed",
+            "测试"
+          ],
+          [
+            "gear",
+            "设置"
+          ]
+        ]
+      },
+      "body": [
+        {
+          "empty": {
+            "t": "还没有订阅",
+            "s": "点右上角的 + 新建订阅"
+          }
+        }
+      ]
+    },
+    "s3": {
+      "nav": {
+        "title": "订阅",
+        "right": "plus"
+      },
+      "tab": {
+        "active": 2,
+        "items": [
+          [
+            "home",
+            "首页"
+          ],
+          [
+            "rocket",
+            "代理"
+          ],
+          [
+            "folder",
+            "订阅"
+          ],
+          [
+            "globe",
+            "连接"
+          ],
+          [
+            "wave",
+            "规则"
+          ],
+          [
+            "clock",
+            "日志"
+          ],
+          [
+            "speed",
+            "测试"
+          ],
+          [
+            "gear",
+            "设置"
+          ]
+        ]
+      },
+      "body": [
+        {
+          "empty": {
+            "t": "还没有订阅",
+            "s": "点右上角的 + 新建订阅"
+          }
+        },
+        {
+          "html": "<div style=\"position:fixed;inset:0;background:#000;opacity:.3;z-index:20\"></div><div style=\"position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:560px;background:#fff;border-radius:8px;border:1px solid #E0E0E4;box-shadow:0 12px 48px #0000003d;padding:20px 22px;z-index:21\"><div style=\"font-size:15px;font-weight:600;color:#1B1B1F\">新建订阅</div><div style=\"margin-top:16px\"><div style=\"font-size:12px;color:#6A6A72;margin-bottom:6px\">名称</div><div style=\"height:34px;border:1px solid #D6D6DC;border-radius:5px;padding:0 10px;display:flex;align-items:center;font-size:13px;color:#1B1B1F\">我的机场</div></div><div style=\"margin-top:14px\"><div style=\"font-size:12px;color:#6A6A72;margin-bottom:6px\">订阅链接 URL</div><div style=\"height:34px;border:1.5px solid #0F62D9;border-radius:5px;padding:0 10px;display:flex;align-items:center;font-size:12.5px;color:#1B1B1F;overflow:hidden;white-space:nowrap\">https://example.com/api/v1/client/subscribe?token=8f3a…</div></div><div style=\"margin-top:18px;display:flex;justify-content:flex-end;gap:9px\"><span style=\"min-width:84px;text-align:center;padding:7px 0;border:1px solid #D6D6DC;border-radius:5px;font-size:13px\">取消</span><span style=\"min-width:84px;text-align:center;padding:7px 0;background:#0F62D9;color:#fff;border-radius:5px;font-size:13px;font-weight:500\">导入</span></div></div>"
+        }
+      ]
+    },
+    "s4": {
+      "nav": {
+        "title": "订阅",
+        "right": "plus"
+      },
+      "tab": {
+        "active": 2,
+        "items": [
+          [
+            "home",
+            "首页"
+          ],
+          [
+            "rocket",
+            "代理"
+          ],
+          [
+            "folder",
+            "订阅"
+          ],
+          [
+            "globe",
+            "连接"
+          ],
+          [
+            "wave",
+            "规则"
+          ],
+          [
+            "clock",
+            "日志"
+          ],
+          [
+            "speed",
+            "测试"
+          ],
+          [
+            "gear",
+            "设置"
+          ]
+        ]
+      },
+      "body": [
+        {
+          "note": "订阅卡片左侧有 <b>蓝色竖条</b> 表示已激活。没激活，代理页是空的。"
+        },
+        {
+          "card": [
+            {
+              "label": "我的机场",
+              "value": "刚刚更新 · 42 个节点",
+              "chev": true,
+              "icon": "folder"
+            },
+            {
+              "label": "自动更新",
+              "toggle": true,
+              "icon": "reload"
+            },
+            {
+              "label": "更新间隔",
+              "value": "24 小时",
+              "chev": true,
+              "icon": "clock"
+            }
+          ]
+        },
+        {
+          "card": [
+            {
+              "label": "更新（代理）",
+              "value": "订阅域名打不开时用这个",
+              "chev": true,
+              "icon": "reload"
+            }
+          ]
+        }
+      ]
+    },
+    "s5": {
+      "nav": {
+        "title": "代理",
+        "right": "speed"
+      },
+      "tab": {
+        "active": 1,
+        "items": [
+          [
+            "home",
+            "首页"
+          ],
+          [
+            "rocket",
+            "代理"
+          ],
+          [
+            "folder",
+            "订阅"
+          ],
+          [
+            "globe",
+            "连接"
+          ],
+          [
+            "wave",
+            "规则"
+          ],
+          [
+            "clock",
+            "日志"
+          ],
+          [
+            "speed",
+            "测试"
+          ],
+          [
+            "gear",
+            "设置"
+          ]
+        ]
+      },
+      "body": [
+        {
+          "tools": true
+        },
+        {
+          "card": [
+            {
+              "node": {
+                "name": "香港 01 | HKG",
+                "flag": "hk",
+                "proto": "Vmess · 1.0x",
+                "ms": "48ms",
+                "sel": true
+              }
+            },
+            {
+              "node": {
+                "name": "香港 02 | HKG",
+                "flag": "hk",
+                "proto": "Vmess · 1.0x",
+                "ms": "52ms"
+              }
+            },
+            {
+              "node": {
+                "name": "日本 01 | JPN",
+                "flag": "jp",
+                "proto": "Trojan · 1.0x",
+                "ms": "76ms"
+              }
+            },
+            {
+              "node": {
+                "name": "新加坡 01 | SGP",
+                "flag": "sg",
+                "proto": "Vmess · 1.0x",
+                "ms": "91ms"
+              }
+            },
+            {
+              "node": {
+                "name": "美国 01 | USA",
+                "flag": "us",
+                "proto": "Vmess · 1.0x",
+                "ms": "168ms"
+              }
+            }
+          ],
+          "span": 2
+        },
+        {
+          "note": "延迟只说明握手快，不代表下载快。<b>超时的先跳过</b>，别一个个去试。"
+        }
+      ]
+    },
+    "s6": {
+      "nav": {
+        "title": "设置",
+        "right": "gear"
+      },
+      "tab": {
+        "active": 7,
+        "items": [
+          [
+            "home",
+            "首页"
+          ],
+          [
+            "rocket",
+            "代理"
+          ],
+          [
+            "folder",
+            "订阅"
+          ],
+          [
+            "globe",
+            "连接"
+          ],
+          [
+            "wave",
+            "规则"
+          ],
+          [
+            "clock",
+            "日志"
+          ],
+          [
+            "speed",
+            "测试"
+          ],
+          [
+            "gear",
+            "设置"
+          ]
+        ]
+      },
+      "body": [
+        {
+          "ghead": "系统设置"
+        },
+        {
+          "card": [
+            {
+              "icon": "globe",
+              "label": "系统代理",
+              "toggle": true
+            },
+            {
+              "icon": "wave",
+              "label": "TUN 模式",
+              "toggle": false
+            },
+            {
+              "icon": "reload",
+              "label": "开机自启",
+              "toggle": true
+            },
+            {
+              "icon": "clock",
+              "label": "静默启动",
+              "toggle": true
+            }
+          ]
+        },
+        {
+          "ghead": "内核"
+        },
+        {
+          "card": [
+            {
+              "icon": "shield",
+              "label": "Mihomo 内核",
+              "value": "v1.19.x",
+              "chev": true
+            },
+            {
+              "icon": "reload",
+              "label": "自动检查更新",
+              "toggle": true
+            }
+          ]
+        }
+      ]
+    },
+    "s7": {
+      "nav": {
+        "title": "首页",
+        "right": "gear"
+      },
+      "tab": {
+        "active": 0,
+        "items": [
+          [
+            "home",
+            "首页"
+          ],
+          [
+            "rocket",
+            "代理"
+          ],
+          [
+            "folder",
+            "订阅"
+          ],
+          [
+            "globe",
+            "连接"
+          ],
+          [
+            "wave",
+            "规则"
+          ],
+          [
+            "clock",
+            "日志"
+          ],
+          [
+            "speed",
+            "测试"
+          ],
+          [
+            "gear",
+            "设置"
+          ]
+        ]
+      },
+      "body": [
+        {
+          "html": "<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%\"><div style=\"background:#fff;border:1px solid #E8E8EC;border-radius:10px;padding:16px 20px;min-height:300px;display:flex;flex-direction:column\"><div style=\"font-size:13px;color:#6A6A72;font-weight:600\">订阅</div><div style=\"flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px\"><div style=\"display:flex;align-items:center;gap:9px;font-size:13.5px;color:#1B1B1F\"><span style=\"width:3px;height:16px;background:#0F62D9;border-radius:2px\"></span>我的机场</div><div style=\"font-size:11.5px;color:#8E8E96;padding-left:12px\">刚刚更新 · 42 个节点</div></div></div><div style=\"background:#fff;border:1px solid #E8E8EC;border-radius:10px;padding:16px 20px;min-height:300px;display:flex;flex-direction:column\"><div style=\"font-size:13px;color:#6A6A72;font-weight:600\">当前节点</div><div style=\"flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px\"><div style=\"display:flex;align-items:center;gap:8px\"><span style=\"width:22px;height:16px;border-radius:3px;background:#DE2910;position:relative;overflow:hidden\"><span style=\"position:absolute;right:4px;top:3px;width:6px;height:6px;background:#FFDE00;border-radius:50%\"></span></span><span style=\"font-size:13.5px;color:#1B1B1F\">香港 01 | HKG</span></div><div style=\"font-size:11.5px;color:#0F7B3E;padding-left:30px\">48ms · 已连通</div></div></div><div style=\"background:#fff;border:1px solid #E8E8EC;border-radius:10px;padding:16px 20px;min-height:300px;display:flex;flex-direction:column\"><div style=\"font-size:13px;color:#6A6A72;font-weight:600;margin-bottom:14px\">网络设置</div><div style=\"display:flex;align-items:center;justify-content:space-between;font-size:13.5px;color:#1B1B1F;padding:7px 0;border-top:1px solid #F2F2F5\"><span>系统代理</span><span style=\"width:40px;height:20px;border-radius:10px;background:#0F62D9;position:relative\"><span style=\"position:absolute;right:4px;top:4px;width:12px;height:12px;background:#fff;border-radius:50%\"></span></span></div><div style=\"display:flex;align-items:center;justify-content:space-between;font-size:13.5px;color:#1B1B1F;padding:7px 0;border-top:1px solid #F2F2F5\"><span>虚拟网卡 TUN</span><span style=\"width:40px;height:20px;border-radius:10px;background:#fff;border:1px solid #8A8A92;position:relative\"><span style=\"position:absolute;left:4px;top:4px;width:12px;height:12px;background:#5A5A62;border-radius:50%\"></span></span></div></div><div style=\"background:#fff;border:1px solid #E8E8EC;border-radius:10px;padding:16px 20px;min-height:300px;display:flex;flex-direction:column\"><div style=\"font-size:13px;color:#6A6A72;font-weight:600;margin-bottom:14px\">流量统计</div><div style=\"flex:1;display:flex;align-items:flex-end;gap:3px;padding-bottom:6px\"><span style=\"flex:1;height:12%;background:#D7E3FD;border-radius:2px\"></span><span style=\"flex:1;height:34%;background:#B6CFFB;border-radius:2px\"></span><span style=\"flex:1;height:58%;background:#8FB4F7;border-radius:2px\"></span><span style=\"flex:1;height:41%;background:#B6CFFB;border-radius:2px\"></span><span style=\"flex:1;height:73%;background:#3D80EC;border-radius:2px\"></span><span style=\"flex:1;height:52%;background:#8FB4F7;border-radius:2px\"></span><span style=\"flex:1;height:26%;background:#D7E3FD;border-radius:2px\"></span></div><div style=\"display:flex;gap:16px;font-size:11.5px;color:#6A6A72;border-top:1px solid #F2F2F5;padding-top:9px\"><span>↑ 12.4 KB/s</span><span>↓ 386.2 KB/s</span><span style=\"margin-left:auto\">累计 2.1 GB</span></div></div></div>"
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "n": "01",
+      "screen": "s1",
+      "title": "先认首页这四张卡",
+      "tag": "认界面",
+      "cap": "首页四张卡片：订阅、当前节点、网络设置、代理模式",
+      "lead": "打开后默认停在首页。四张卡片把日常操作都放在一屏里，先认位置。",
+      "points": [
+        "<b>订阅</b> 卡：没订阅时这里是个 + 号，点它就能导入",
+        "<b>网络设置</b> 卡：系统代理和 TUN 都在这儿开",
+        "<b>代理模式</b> 卡：默认「规则」，别急着改"
+      ],
+      "tip": "四张卡：<b>订阅</b>、当前节点、网络设置、代理模式。",
+      "voice": "打开 Clash Verge Rev，默认停在首页。这一屏有四张卡片。第一张订阅，没有订阅的时候是个加号，点它就能导入。第三张网络设置，系统代理和虚拟网卡都在这里开关。第四张代理模式，默认是规则，先别动它。"
+    },
+    {
+      "n": "02",
+      "screen": "s2",
+      "title": "进订阅页准备新建",
+      "tag": "订阅",
+      "cap": "订阅页空态，右上角 + 是入口",
+      "lead": "点左侧「订阅」。第一次进来是空的，右上角那个 + 就是新建入口。",
+      "points": [
+        "左侧功能栏：首页、代理、订阅、连接、规则、日志、测试、设置",
+        "所有跟「配置文件」相关的事都在订阅页"
+      ],
+      "tip": "左侧 <b>订阅</b> → 右上角 <b>+</b>。",
+      "voice": "点左侧功能栏里的订阅。第一次进来是空页面，右上角有一个加号，那就是新建订阅的入口。记住，所有跟配置文件有关的事都在这一页。"
+    },
+    {
+      "n": "03",
+      "screen": "s3",
+      "title": "粘贴订阅链接",
+      "tag": "关键一步",
+      "cap": "新建订阅：填名称 + 粘贴订阅链接",
+      "lead": "名称随便写，自己能认出来就行。订阅链接从机场后台复制，整段贴进去，中间不要带空格。",
+      "points": [
+        "链接一定以 <b>https://</b> 开头，末尾带 token",
+        "别手动改链接，删一个字符就 400 报错"
+      ],
+      "warn": "链接失效的两种典型表现：导入后节点数是 0，或者更新时提示 <strong>Network Error</strong>。前者是链接错，后者多半是订阅域名被墙，改用「更新（代理）」。",
+      "tip": "名称随便写，链接 <b>整段粘贴</b>。",
+      "voice": "在弹出的窗口里，名称随便写，自己能认出来就行。订阅链接从机场后台复制，整段粘贴进去，前面不能有空格。注意链接一定是以 https 开头，末尾带一长串 token，删一个字符就会报错。"
+    },
+    {
+      "n": "04",
+      "screen": "s4",
+      "title": "点一下激活这张订阅",
+      "tag": "最容易漏",
+      "cap": "订阅卡片左侧蓝色竖条 = 已激活",
+      "lead": "导入成功不等于生效。点一下订阅卡片，左侧出现蓝色竖条才算激活，内核才会去加载它。",
+      "points": [
+        "卡片上会显示「刚刚更新 · 42 个节点」",
+        "右键卡片还有：使用 / 编辑 / 更新 / 删除",
+        "打开「自动更新」就不用每次手动拉"
+      ],
+      "warn": "如果激活了但代理页还是空的，去 <strong>设置 → 检查内核</strong>，看内核有没有启动成功。",
+      "tip": "点一下卡片，出现 <b>蓝色竖条</b> 才算激活。",
+      "voice": "导入成功不等于生效。一定要点一下这张订阅卡片，左侧出现一条蓝色竖条，才说明它被激活了，内核才会去加载这个配置。顺便把自动更新打开，之后就不用每次手动拉。"
+    },
+    {
+      "n": "05",
+      "screen": "s5",
+      "title": "选节点，先测延迟再挑",
+      "tag": "选节点",
+      "cap": "代理页：点闪电图标测延迟，绿字是通的",
+      "lead": "点左侧「代理」。这里按代理组列出节点，点哪个就切到哪个。挑之前先点一下测延迟。",
+      "points": [
+        "<b>规则</b> 模式：只有被规则命中的流量才走节点",
+        "<b>全局</b> 模式：所有流量都走当前节点",
+        "延迟只代表握手快慢，不等于下载速度"
+      ],
+      "warn": "一片 <strong>超时</strong> 不一定是节点坏了，也可能是测试地址被挡。换个组或者换个测试 URL 再看。",
+      "tip": "先测延迟，<b>超时的先跳过</b>。",
+      "voice": "点左侧的代理。这里按代理组把节点列出来，点哪个就切到哪个。挑之前先点一下上方的闪电图标测延迟，几秒后每个节点后面会显示毫秒数。超时的先跳过，在能通的里面挑延迟低、地区合适的。"
+    },
+    {
+      "n": "06",
+      "screen": "s6",
+      "title": "打开系统代理",
+      "tag": "最后一步",
+      "cap": "设置页：系统代理打开，TUN 保持关闭",
+      "lead": "节点选好还没用，得让系统知道要走代理。设置里把「系统代理」打开。",
+      "points": [
+        "<b>系统代理</b>：绝大多数场景用这个就够了",
+        "<b>TUN 模式</b>：给不认系统代理的软件兜底，要装服务，先别开",
+        "两个同时开来回切，最容易出问题"
+      ],
+      "warn": "打开系统代理后如果浏览器还是打不开网页，先关掉再看能不能上网——能上说明是节点问题，不能上说明系统代理没退干净。",
+      "tip": "开 <b>系统代理</b>，TUN 先别碰。",
+      "voice": "节点选好了还不算完，得让系统知道要走代理。进设置，把系统代理打开。虚拟网卡模式是给不认系统代理的软件兜底用的，需要安装服务，新手先别开。这两个同时开、来回切，是最容易出问题的操作。"
+    },
+    {
+      "n": "07",
+      "screen": "s7",
+      "title": "回首页确认已生效",
+      "tag": "验收",
+      "cap": "首页：订阅有蓝条、当前节点显示延迟、系统代理已开",
+      "lead": "回到首页对着看三个地方，全对就说明通了。",
+      "points": [
+        "订阅卡有蓝色竖条 + 节点数",
+        "当前节点显示名字和延迟",
+        "网络设置里系统代理是开着的"
+      ],
+      "tip": "三处都对 = 通了：<b>订阅蓝条 / 节点延迟 / 系统代理开</b>。",
+      "voice": "最后回到首页，对着看三个地方。第一，订阅卡上有没有蓝色竖条和节点数。第二，当前节点有没有显示名字和延迟。第三，网络设置里系统代理是不是开着的。三处都对，就说明已经通了。"
+    }
+  ],
+  "reminders": [
+    {
+      "t": "订阅要「激活」，不是导入完就行",
+      "d": "没点那一张卡片，代理页永远是空的。这是最高频的问题。"
+    },
+    {
+      "t": "系统代理和 TUN 别同时开",
+      "d": "两个都开会互相抢流量，出问题很难判断是谁的错。先用系统代理。"
+    },
+    {
+      "t": "订阅域名打不开就用「更新（代理）」",
+      "d": "让更新请求本身走当前节点，绕开被墙的域名。"
+    }
+  ],
+  "end_tag": "三条比教程更重要",
+  "end_tip": "记住这三条，能省掉 90% 的「怎么连不上」。",
+  "end_voice": "最后三条比教程本身更重要。第一，订阅必须点一下激活，不是导入完就行。第二，系统代理和 TUN 不要同时开。第三，订阅域名打不开的时候，用更新代理这个入口。",
+  "faq": [
+    {
+      "q": "导入后节点数是 0 怎么办？",
+      "a": "先确认链接完整（末尾 token 没被截断），再点「更新（代理）」。还不行说明订阅已过期，回机场后台重新复制。"
+    },
+    {
+      "q": "系统代理开了但浏览器没网？",
+      "a": "先在设置里关掉系统代理，看能不能正常上网。能上 → 节点或规则有问题，去代理页换节点；不能上 → 系统代理没退干净，重启一次 Clash Verge。"
+    },
+    {
+      "q": "TUN 模式什么时候才需要？",
+      "a": "某些游戏、UWP 应用、终端工具不认系统代理时才开。它需要安装系统服务，会弹管理员授权，装完再打开开关。"
+    },
+    {
+      "q": "旧版 Clash Verge 还能用吗？",
+      "a": "旧版已停止维护，内核不再更新。直接用 Rev 版本，界面基本一致，导入方式一样。"
+    }
+  ],
+  "cover_tag": "开始之前",
+  "cover_tip": "从装好到能用，<b>7 步</b>。",
+  "cover_voice": "Clash Verge Rev 在 Windows 上，从装好到真正能用，一共七步。",
+  "end_big": "到这里就能正常用了",
+  "end_p": "订阅激活 → 选节点 → 开系统代理。剩下的事都是调优。",
+  "footer": "本教程为界面复刻演示，实际操作请以你安装的版本为准。"
+}

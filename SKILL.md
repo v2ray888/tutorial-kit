@@ -124,7 +124,25 @@ tk deploy out/mytut/site --project my-proj # 上线（项目不存在会自动�
 |---|---|---|---|
 | ios（默认） | 390×844 | templates/ui.css | 蓝渐变导航、iOS 开关、四 tab |
 | android | 412×915 | templates/ui-android.css | Material 3：状态栏时间在左、App Bar、圆角 16 卡片、M3 开关、pill 导航 |
+| win | 1280×800 | templates/ui-win.css | Windows 桌面：标题栏（− □ ×）+ 92px 左侧功能栏 + 双列卡片；视频自动转 1280×720 横版 |
 
 图片、长图宽度、视频尺寸由 `THEMES` 自动换算，长图/视频/站点代码无需改。
 
-Windows 桌面端暂未提供皮肤：窗口是横版（1280×800），需要额外的窗口标题栏 + 侧栏部件，且竖版 720×1280 视频放横版窗口图会偏小，建议视频单独出 1280×720 横版变体。
+### Windows（win）额外字段
+
+```json
+{ "theme": "win",
+  "screens": { "s1": {
+    "tab": { "active": 0, "items": [["home","首页"],["rocket","代理"],["folder","订阅"],["gear","设置"]] },
+    "body": [ { "card": [ {"label":"系统代理","icon":"globe","toggle":true} ], "span": 2 } ]
+  } }
+}
+```
+
+- `tab` 传对象即可自定义侧栏（最多 8 项），`active` 是高亮下标
+- `card` 加 `"span": 2` 让这张卡横跨两列（节点列表、设置分组用）
+- `ghead` 后面的第一张 card 会自动跨列
+- 首页那种「四张卡片并排」的布局用 `html` 逃生舱手写，`position:fixed` 的遮罩+弹窗也用 html
+- 输出差异：长图图宽 940、视频 1280×720、站点视频 16:9 —— 全部自动，命令不变
+
+可用图标：`scan plus rocket compass timer pin reload more home folder wave gear globe chev chevdown clock cloud check star speed mail key phone shield`

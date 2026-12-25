@@ -14,7 +14,7 @@ tutorial-kit —— 把一份 app.json 变成「教程长图 + 竖版视频 + �
 
 设计原则：确定性全在代码里，判断留给模型。数据只描述「说什么」，不描述「怎么画」。
 """
-import argparse, json, os, re, shutil, subprocess, sys, tempfile, glob
+import argparse, json, os, re, shutil, subprocess, sys, tempfile, glob, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -81,7 +81,24 @@ def statusbar():
 <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="{c}" stroke-width="1.5" stroke-linecap="round"><path d="M1 3.6a10 10 0 0 1 14 0M3.6 6.3a6.4 6.4 0 0 1 8.8 0M6.2 9a2.8 2.8 0 0 1 3.6 0"/></svg>
 <svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.6" y="0.6" width="19.5" height="9.8" rx="2.8" fill="none" stroke="{c}" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.2" y="2.2" width="14.5" height="6.6" rx="1.8" fill="{c}"/><path d="M21.6 3.8v3.4c.9-.3 1.4-.9 1.4-1.7s-.5-1.4-1.4-1.7z" fill="{c}" fill-opacity=".45"/></svg></span></div>'''
 
-def nav_bar(spec):
+def win_titlebar(name=''):
+    mn = '<svg viewBox="0 0 12 12"><path d="M2 8.5h8"/></svg>'
+    mx = '<svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="0.5"/></svg>'
+    cl = '<svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>'
+    return (f'<div class="sb"><div class="tbl"><span class="lg">{ic("shield",11,"#fff",2.2)}</span>'
+            f'<span class="tt">{name}</span></div>'
+            f'<div class="rt"><span class="wb">{mn}</span><span class="wb">{mx}</span><span class="wb x">{cl}</span></div></div>')
+
+def nav_bar(spec, theme='ios', appname=''):
+    if theme == 'win':
+        title = spec.get('title', ''); left = spec.get('left'); right = spec.get('right')
+        lh = ic('chev', 18, '#4B4B52', 2) if left == 'back' else (ic(left, 18, '#4B4B52', 1.9) if left else '')
+        rh = ''
+        if isinstance(right, dict) and right.get('text'): rh = f'<span>{right["text"]}</span>'
+        elif right == 'plus': rh = ic('plus', 19, '#4B4B52', 2)
+        elif right: rh = ic(right, 19, '#4B4B52', 1.9)
+        return (f'<div class="nav">{win_titlebar(appname)}<div class="nb"><div class="nlw">{lh}</div>'
+                f'<div class="nt">{title}</div><div class="nrw">{rh}</div></div></div>')
     title = spec.get('title', '')
     left = spec.get('left')
     right = spec.get('right')
@@ -95,12 +112,14 @@ def nav_bar(spec):
     elif right: rh = ic(right, 25, '#fff', 1.9)
     return f'<div class="nav">{statusbar()}<div class="nb"><div class="nlw">{lh}</div><div class="nt">{title}</div><div class="nrw">{rh}</div></div></div>'
 
-def tab_bar(active=0, items=None):
+def tab_bar(active=0, items=None, theme='ios'):
     items = items or [('home','首页'),('folder','配置'),('wave','数据'),('gear','设置')]
     out = []
     for i, (icn, label) in enumerate(items):
         c = BRAND if i == active else '#8A8A8E'
-        out.append(f'<div class="tb">{ic(icn, 25, c)}<span style="color:{c}">{label}</span></div>')
+        sz = 20 if theme == 'win' else 25
+        cls = 'tb on' if (theme == 'win' and i == active) else 'tb'
+        out.append(f'<div class="{cls}">{ic(icn, sz, c)}<span style="color:{c}">{label}</span></div>')
     return '<div class="tabbar">' + "".join(out) + '</div>'
 
 def row_html(r):
@@ -159,7 +178,8 @@ def body_html(items):
                 elif 'pick' in r: rows.append(pick_html(r['pick']))
                 elif 'html' in r: rows.append(r['html'])
                 else: rows.append(row_html(r))
-            out.append(card_html(rows))
+            out.append(card_html(rows).replace('<div class="card"',
+                f'<div class="card" style="grid-column:1/-1"') if it.get('span') else card_html(rows))
         elif 'ghead' in it: out.append(f'<div class="ghead">{it["ghead"]}</div>')
         elif 'note' in it: out.append(f'<div class="note">{it["note"]}</div>')
         elif 'empty' in it:
@@ -172,10 +192,16 @@ def body_html(items):
         elif 'html' in it: out.append(it['html'])
     return '<div class="body">' + "".join(out) + '</div>'
 
-def build_screen(sid, spec):
-    nav = nav_bar(spec.get('nav', {})) if spec.get('nav') else ''
+def build_screen(sid, spec, theme='ios', appname=''):
+    nav = nav_bar(spec.get('nav', {}), theme, appname) if spec.get('nav') else ''
     body = body_html(spec.get('body', []))
-    tab = tab_bar(spec.get('tab', 0)) if spec.get('tab') is not None else ''
+    tb = spec.get('tab')
+    if isinstance(tb, dict):
+        tab = tab_bar(tb.get('active', 0), [tuple(x) for x in tb.get('items', [])] or None, theme)
+    elif tb is not None:
+        tab = tab_bar(tb, theme=theme)
+    else:
+        tab = ''
     alert = ''
     if spec.get('alert'):
         a = spec['alert']
@@ -187,7 +213,7 @@ def build_screen(sid, spec):
 def screens_html(app):
     parts = []
     for sid, spec in app.get('screens', {}).items():
-        parts.append(build_screen(sid, spec))
+        parts.append(build_screen(sid, spec, app.get('theme','ios'), app.get('app','')))
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <style>{css(app.get('theme','ios'))}</style></head><body>{''.join(parts)}</body></html>"""
 
@@ -328,7 +354,8 @@ def guide_html(app, shots_dir):
         qa = "".join(f'<div class="q"><h4>{q["q"]}</h4><p>{q["a"]}</p></div>' for q in app['faq'])
         parts.append(f'<div class="block faq"><h3>常见问题</h3>{qa}</div>')
     parts.append(f'''<div class="block end"><div class="big">{app.get("end_big","照着做一遍就行")}</div><p>{app.get("end_p","")}</p></div>''')
-    return f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>{GUIDE_CSS}</style></head><body>{"".join(parts)}</body></html>'
+    gc = GUIDE_CSS.replace('.imgbox img{width:600px;', '.imgbox img{width:940px;') if app.get('theme') == 'win' else GUIDE_CSS
+    return f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>{gc}</style></head><body>{"".join(parts)}</body></html>'
 
 def compose_guide(app, shots_dir, out_png):
     html = guide_html(app, shots_dir)
@@ -386,7 +413,44 @@ h1{font-size:70px;line-height:1.16;font-weight:800;color:#111;letter-spacing:-.0
 .eitem .p{font-size:21px;color:#5c4a48;line-height:1.5}
 """
 
-def vpage(stage, tag, tip):
+VID_CSS_LAND = """
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;font-family:"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif;overflow:hidden}
+.page{width:1280px;height:720px;position:relative;background:#fff}
+.stage{position:absolute;top:0;left:0;width:940px;height:720px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(165deg,#edf1f9,#dde3f0);overflow:hidden}
+.stage img{max-width:916px;max-height:600px;width:auto;height:auto;border-radius:9px;box-shadow:0 20px 52px rgba(14,26,48,.26)}
+.foot{position:absolute;left:940px;top:0;width:340px;height:720px;background:#fff;border-left:1px solid #E6E8EF;
+  padding:0 34px;display:flex;flex-direction:column;justify-content:center}
+.tag{font-size:20px;font-weight:800;color:#0F62D9;letter-spacing:.06em;margin-bottom:16px;line-height:1.35}
+.tip{font-size:25px;line-height:1.5;color:#1B1B1F;font-weight:500}
+.tip b{color:#0F62D9;font-weight:800}
+.tip i{color:#C23B2E;font-style:normal;font-weight:800}
+.rule{width:38px;height:4px;border-radius:2px;background:#0F62D9;margin-bottom:22px}
+.page.c .stage{width:1280px;height:560px}
+.page.c .foot{left:0;top:560px;width:1280px;height:160px;border-left:none;border-top:1px solid #E6E8EF;
+  padding:22px 64px;flex-direction:row;align-items:center;gap:34px}
+.page.c .tag{margin:0;white-space:nowrap}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;height:560px;padding:0 90px;text-align:center}
+h1{font-size:62px;line-height:1.14;font-weight:800;color:#111;letter-spacing:-.02em}
+.sub{font-size:24px;color:#5c5c66;margin-top:18px;line-height:1.5}
+.badges{display:flex;gap:14px;margin-top:30px}
+.badge{font-size:19px;color:#5c5c66;border:1.5px solid #D2D2D8;border-radius:100px;padding:9px 20px;font-weight:600}
+.plist,.endwrap{width:820px;display:flex;gap:16px;justify-content:center}
+.prow{flex:1;background:#F5F6FA;border-radius:14px;padding:20px 22px;text-align:left}
+.prow .nm{font-size:22px;font-weight:700;color:#1D1D1F}
+.prow .ds{font-size:18px;color:#6E6E73;margin-top:6px;line-height:1.4}
+.eitem{flex:1;background:#FFF5F4;border-left:7px solid #C23B2E;border-radius:0 12px 12px 0;padding:18px 22px;text-align:left}
+.eitem .h{font-size:20px;font-weight:800;color:#9B2318;margin-bottom:6px}
+.eitem .p{font-size:17px;color:#5c4a48;line-height:1.45}
+"""
+
+def vpage(stage, tag, tip, land=False):
+    if land:
+        c = ' c' if 'class="center"' in stage else ''
+        return f"""<!doctype html><html><head><meta charset="utf-8"><style>{VID_CSS_LAND}</style></head>
+<body><div class="page{c}"><div class="stage">{stage}</div>
+<div class="foot"><div class="tag">{tag}</div><div class="tip">{tip}</div></div></div></body></html>"""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{VID_CSS}</style></head>
 <body><div class="page"><div class="stage">{stage}</div>
 <div class="foot"><div class="tag">{tag}</div><div class="tip">{tip}</div></div></div></body></html>"""
@@ -416,16 +480,18 @@ def video_frames(app, shots_dir):
     return frames
 
 def compose_video(app, shots_dir, out_mp4, voice='zh-CN-XiaoxiaoNeural', rate='+4%'):
+    land = app.get('theme') == 'win'
+    VW, VH = (1280, 720) if land else (720, 1280)
     frames = video_frames(app, shots_dir)
     tmp = ROOT / '_vid'
     shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()
     htmls = []
     for i, (stage, tag, tip, voice_txt) in enumerate(frames):
         p = tmp / f'p{i+1}.html'
-        p.write_text(vpage(stage, tag, tip))
+        p.write_text(vpage(stage, tag, tip, land))
         htmls.append(p)
     body = f"""
-const p2 = await b.newPage({{ viewport: {{ width: 720, height: 1280 }}, deviceScaleFactor: 2 }});
+const p2 = await b.newPage({{ viewport: {{ width: {VW}, height: {VH} }}, deviceScaleFactor: 2 }});
 for (let i = 1; i <= {len(htmls)}; i++) {{
   await p2.goto('file://{tmp}/p' + i + '.html');
   await p2.waitForTimeout(400);
@@ -442,17 +508,22 @@ out.push({len(htmls)});
     for i, (_, _, _, vt) in enumerate(frames):
         mp3 = tmp / f'a{i+1}.mp3'
         txt = vt or frames[i][1]
-        r = subprocess.run(['edge-tts', '--voice', voice, f'--rate={rate}', '--text', txt,
-                            '--write-media', str(mp3)], env=env, capture_output=True, text=True)
-        if r.returncode != 0:
-            raise SystemExit(f"TTS 失败（第 {i+1} 段）：\n{(r.stderr or '')[-800:]}")
+        r = None
+        for attempt in range(4):
+            r = subprocess.run(['edge-tts', '--voice', voice, f'--rate={rate}', '--text', txt,
+                                '--write-media', str(mp3)], env=env, capture_output=True, text=True)
+            if r.returncode == 0 and mp3.exists() and mp3.stat().st_size > 2000: break
+            print(f'  TTS 第 {i+1} 段第 {attempt+1} 次失败，重试…', flush=True)
+            time.sleep(2 + attempt * 3)
+        else:
+            raise SystemExit(f"TTS 失败（第 {i+1} 段，已重试 4 次）：\n{(r.stderr if r else '')[-600:]}")
         d = float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(mp3)],
                                  capture_output=True, text=True).stdout.strip() or 0)
         T = round(d + 0.9, 2)
         v = tmp / f'v{i+1}.mp4'
         subprocess.run(['ffmpeg','-y','-v','error','-loop','1','-framerate','25','-i',str(tmp/f's{i+1}.png'),
                         '-i',str(mp3),'-filter_complex',
-                        f"[0:v]scale=720:1280,fade=t=in:st=0:d=0.3,fade=t=out:st={round(T-0.3,2)}:d=0.3[v];[1:a]apad[a]",
+                        f"[0:v]scale={VW}:{VH},fade=t=in:st=0:d=0.3,fade=t=out:st={round(T-0.3,2)}:d=0.3[v];[1:a]apad[a]",
                         '-map','[v]','-map','[a]','-t',str(T),'-c:v','libx264','-crf','20','-preset','veryfast',
                         '-pix_fmt','yuv420p','-r','25','-c:a','aac','-b:a','192k','-ar','44100','-ac','2',str(v)], check=True)
         segs.append(v)
@@ -482,7 +553,7 @@ a{color:var(--blue);text-decoration:none}
 .hero .sub{font-size:clamp(14px,3.6vw,16.5px);color:#b6b6be;margin-top:15px;line-height:1.65}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .chips span{font-size:12.5px;font-weight:600;color:#e6e6ec;border:1px solid #34343a;border-radius:100px;padding:7px 14px}
-.vwrap{margin-top:28px;border-radius:18px;overflow:hidden;background:#000;position:relative;aspect-ratio:9/16}
+.vwrap{margin-top:28px;border-radius:18px;overflow:hidden;background:#000;position:relative;aspect-ratio:var(--vidar,9/16)}
 .vwrap .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer;z-index:2}
 .vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;background:#000}
 .vwrap.on .cover{display:none}
@@ -490,7 +561,7 @@ a{color:var(--blue);text-decoration:none}
 .pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:#ffffffeb;box-shadow:0 8px 26px #0006;z-index:3}
 .pbtn:after{content:"";position:absolute;left:27px;top:21px;border-left:19px solid #111;border-top:12px solid transparent;border-bottom:12px solid transparent}
 .vnote{font-size:12.5px;color:#8a8a93;margin-top:12px;text-align:center}
-@media(min-width:820px){.hero .in{display:flex;align-items:center;gap:52px}.hero .txt{flex:1}.vidcol{flex:none;width:302px}.vwrap{margin-top:0}}
+@media(min-width:820px){.hero .in{display:flex;align-items:center;gap:52px}.hero .txt{flex:1}.vidcol{flex:none;width:var(--vidw,302px)}.vwrap{margin-top:0}}
 main{max-width:var(--maxw);margin:0 auto;padding:0 22px}
 .toc{margin:32px 0 8px;background:var(--soft);border-radius:16px;padding:16px 18px}
 .toc h2{font-size:13px;letter-spacing:.16em;color:var(--grey);font-weight:700;margin-bottom:10px}
@@ -503,7 +574,7 @@ section.step:first-of-type{border-top:none}
 section.step h2{font-size:clamp(21px,5.4vw,26px);font-weight:800;line-height:1.32}
 .lead{font-size:15.5px;color:#3a3a42;margin-top:12px;line-height:1.75}
 .shot{margin:20px 0 6px;text-align:center}
-.shot img{width:100%;max-width:390px;margin:0 auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 10px 34px #0a14281f}
+.shot img{width:100%;max-width:var(--shotw,390px);margin:0 auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 10px 34px #0a14281f}
 .cap{font-size:12px;color:#9a9aa3;margin-top:9px;text-align:center}
 ul.pts{list-style:none;margin-top:16px}
 ul.pts li{position:relative;padding-left:20px;font-size:15px;line-height:1.75;color:#2b2b31;margin-bottom:9px}
@@ -526,6 +597,11 @@ footer{max-width:var(--maxw);margin:44px auto 0;padding:26px 22px 44px;border-to
 
 def build_site(app, shots_dir, site_dir, video_name, guide_name):
     from PIL import Image
+    land = app.get('theme') == 'win'
+    W_WEBP = 1160 if land else 760
+    IMG_ATTR = ('1280', '800', '1280/800') if land else ('760', '1645', '1053/2279')
+    SITE_VARS = (":root{--shotw:940px;--vidar:16/9;--vidw:460px}" if land
+                 else ":root{--shotw:390px;--vidar:9/16;--vidw:302px}")
     site = Path(site_dir); (site / 'img').mkdir(parents=True, exist_ok=True)
     for st in app.get('steps', []):
         sid = st.get('screen')
@@ -533,7 +609,7 @@ def build_site(app, shots_dir, site_dir, video_name, guide_name):
         src = Path(shots_dir) / f'{sid}.png'
         if not src.exists(): continue
         im = Image.open(src).convert('RGB')
-        im.resize((760, round(im.height * 760 / im.width)), Image.LANCZOS).save(site / 'img' / f'{sid}.webp', 'WEBP', quality=84, method=6)
+        im.resize((W_WEBP, round(im.height * W_WEBP / im.width)), Image.LANCZOS).save(site / 'img' / f'{sid}.webp', 'WEBP', quality=84, method=6)
     poster = app.get('poster')
     pfile = site / 'img' / 'poster.jpg'
     if poster and Path(poster).exists():
@@ -541,7 +617,8 @@ def build_site(app, shots_dir, site_dir, video_name, guide_name):
     elif not pfile.exists():
         first = next((s.get('screen') for s in app.get('steps', []) if s.get('screen')), None)
         if first and (Path(shots_dir) / f'{first}.png').exists():
-            Image.open(Path(shots_dir) / f'{first}.png').convert('RGB').resize((720, 1280), Image.LANCZOS).save(pfile, 'JPEG', quality=88)
+            Image.open(Path(shots_dir) / f'{first}.png').convert('RGB').resize(
+                (1280, 720) if land else (720, 1280), Image.LANCZOS).save(pfile, 'JPEG', quality=88)
     for f, nm in [(video_name, 'video.mp4'), (guide_name, 'guide.png')]:
         if f and Path(f).exists(): shutil.copy(f, site / nm)
 
@@ -552,7 +629,7 @@ def build_site(app, shots_dir, site_dir, video_name, guide_name):
         im = ''
         if st.get('screen'):
             im = (f'<div class="shot"><img src="img/{st["screen"]}.webp" alt="{st.get("cap","")}" '
-                  f'width="760" height="1645" loading="lazy" style="aspect-ratio:1053/2279"><div class="cap">{st.get("cap","")}</div></div>')
+                  f'width="{IMG_ATTR[0]}" height="{IMG_ATTR[1]}" loading="lazy" style="aspect-ratio:{IMG_ATTR[2]}"><div class="cap">{st.get("cap","")}</div></div>')
         warn = f'<div class="warnbox">{st["warn"]}</div>' if st.get('warn') else ''
         pts = "".join(f'<li>{p}</li>' for p in st.get('points', []))
         secs.append(f'''<section class="step" id="s{sid}"><span class="num">{sid}</span>
@@ -579,7 +656,7 @@ def build_site(app, shots_dir, site_dir, video_name, guide_name):
 <title>{app.get('seo_title', app.get('app',''))}</title>
 <meta name="description" content="{app.get('seo_desc','')}">
 <meta property="og:image" content="img/poster.jpg"><meta name="theme-color" content="#0e0e10">
-<style>{SITE_CSS}</style></head><body>
+<style>{SITE_CSS}{SITE_VARS}</style></head><body>
 <div id="bar"></div>
 <div class="top"><a href="{app.get('back_link','../')}">‹ 返回</a><span class="now">{app.get('app','')}</span></div>
 <header class="hero"><div class="in"><div class="txt">
