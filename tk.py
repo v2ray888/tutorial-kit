@@ -74,8 +74,7 @@ def flag_box(k, s=27):
     return f'<span class="flag" style="width:{s}px;height:{s}px"><svg viewBox="0 0 40 40">{body}</svg></span>'
 
 # ─────────────────────────── 屏幕构建 ───────────────────────────
-def statusbar():
-    c = '#fff'
+def statusbar(c='#fff'):
     return f'''<div class="sb"><span class="tm">9:41</span>
 <span class="rt"><svg width="17" height="11" viewBox="0 0 17 11"><g fill="{c}"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.4" y="5.2" width="3" height="5.8" rx="1"/><rect x="8.8" y="3" width="3" height="8" rx="1"/><rect x="13.2" y="0" width="3" height="11" rx="1"/></g></svg>
 <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="{c}" stroke-width="1.5" stroke-linecap="round"><path d="M1 3.6a10 10 0 0 1 14 0M3.6 6.3a6.4 6.4 0 0 1 8.8 0M6.2 9a2.8 2.8 0 0 1 3.6 0"/></svg>
@@ -90,6 +89,8 @@ def win_titlebar(name=''):
             f'<div class="rt"><span class="wb">{mn}</span><span class="wb">{mx}</span><span class="wb x">{cl}</span></div></div>')
 
 def nav_bar(spec, theme='ios', appname=''):
+    if spec.get('bare'):
+        return f'<div class="nav bare">{statusbar("#1C1B1F" if theme == "android" else "#fff")}</div>'
     if theme == 'win':
         title = spec.get('title', ''); left = spec.get('left'); right = spec.get('right')
         lh = ic('chev', 18, '#4B4B52', 2) if left == 'back' else (ic(left, 18, '#4B4B52', 1.9) if left else '')

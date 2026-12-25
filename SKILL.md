@@ -146,3 +146,13 @@ tk deploy out/mytut/site --project my-proj # 上线（项目不存在会自动�
 - 输出差异：长图图宽 940、视频 1280×720、站点视频 16:9 —— 全部自动，命令不变
 
 可用图标：`scan plus rocket compass timer pin reload more home folder wave gear globe chev chevdown clock cloud check star speed mail key phone shield`
+
+## 内置示例（可直接跑，也是写法参考）
+
+| 文件 | 平台 | 内容 |
+|---|---|---|
+| `examples/demo/app.json` | ios | AnyNote 同步设置，5 步，回归用 |
+| `examples/android/app.json` | android | Clash Meta for Android 导入订阅，8 步（含 html 逃生舱画主界面、alert 做 VPN 弹窗） |
+| `examples/desktop/app.json` | win | Clash Verge Rev 导入订阅，7 步（含侧栏自定义、card span、html 画首页四卡） |
+
+安卓/桌面这类「主界面不是标准列表」的 App，主界面用 `{"html": "..."}` 手写内联样式，列表页仍走 DSL。`alert` 必须放在 screen 顶层，不要塞进 `body` 数组（会被忽略）。

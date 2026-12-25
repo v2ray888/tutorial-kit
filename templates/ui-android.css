@@ -14,6 +14,9 @@ body{background:#fff;font-family:"Noto Sans CJK SC",Roboto,"PingFang SC",sans-se
 .nlw svg{transform:rotate(180deg)}
 .nt{flex:1;text-align:left;color:#fff;font-size:20px;font-weight:500;padding-left:8px}
 
+.nav.bare{height:32px;background:#fff}
+.nav.bare .sb .tm{color:#1C1B1F}
+
 /* 内容：8px 外边距，卡片圆角 16，行高 56，无分隔线 */
 .body{padding:10px 0 0}
 .card{background:#fff;border-radius:16px;margin:0 10px 12px;overflow:hidden;box-shadow:0 1px 2px #0000000d}

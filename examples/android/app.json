@@ -1,0 +1,348 @@
+{
+  "slug": "cmfa",
+  "theme": "android",
+  "app": "Clash Meta for Android",
+  "seo_title": "Clash Meta for Android 怎么用：导入订阅 8 步（2026 安卓实测）",
+  "seo_desc": "安卓 CMFA 从装好到能用：配置页导入订阅、勾选生效、VPN 授权、选节点测延迟，附 7 条避坑提醒。",
+  "back_link": "../",
+  "hero": {
+    "kicker": "ANDROID 手机实操",
+    "title_lines": [
+      "Clash Meta",
+      "安卓从零到能用"
+    ],
+    "sub_lines": [
+      "导入订阅 → 勾选生效 → 授权 VPN → 选节点",
+      "Android 8 以上通用，8 步走完"
+    ],
+    "chips": [
+      "8 步",
+      "约 4 分钟",
+      "免费开源",
+      "Android 8+"
+    ]
+  },
+  "prepare_title": "开始之前先备齐",
+  "prepare_lead": "两样东西，少一样都走不完。",
+  "prepare": [
+    {
+      "t": "Clash 格式订阅",
+      "d": "机场后台复制的 https 链接，不是 v2ray 那种 base64"
+    },
+    {
+      "t": "universal 安装包",
+      "d": "Clash.Meta-xxx-universal-release.apk，不确定芯片就装这个"
+    }
+  ],
+  "prepare_tip": "要 <b>Clash 格式订阅</b> + <b>universal 安装包</b>。",
+  "prepare_voice": "开始之前先准备两样。第一是 Clash 格式的订阅链接，注意不是 v2ray 那种一长串 base64，是 https 开头的地址。第二是 CMFA 的安装包，认准 universal 通用包，不确定自己手机芯片的话就装这个。",
+  "screens": {
+    "s1": {
+      "nav": {
+        "bare": true
+      },
+      "body": [
+        {
+          "html": "<div style='padding:0 12px'><div style='display:flex;align-items:center;gap:11px;padding:16px 4px 20px'><div style='width:36px;height:36px;border-radius:8px;background:linear-gradient(140deg,#4C6EF5,#7C3AED);color:#fff;font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif'>M</div><div style='font-size:18px;font-weight:700;color:#1C1B1F'>Clash Meta for Android</div></div><div style='background:#8C8C8C;border-radius:5px;padding:15px 16px;display:flex;align-items:center;gap:15px;box-shadow:0 2px 5px #00000026'><div style='width:26px;height:26px;border-radius:50%;border:2.2px solid #fff;position:relative;flex:none'><span style='position:absolute;left:50%;top:50%;width:2px;height:21px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)'></span></div><div><div style='font-size:16.5px;color:#fff;font-weight:600'>已停止</div><div style='font-size:12.5px;color:#ffffffd0;margin-top:2px'>点此启动</div></div></div><div style='margin-top:14px;background:#fff;border-radius:5px;padding:13px 16px;display:flex;align-items:center;gap:15px;box-shadow:0 1px 3px #0000001f'><svg width='21' height='21' viewBox='0 0 24 24' fill='none' stroke='#2B2B2E' stroke-width='1.9'><rect x='9' y='4' width='12' height='2.4' rx='1.2'/><rect x='9' y='10.8' width='12' height='2.4' rx='1.2'/><rect x='9' y='17.6' width='12' height='2.4' rx='1.2'/><circle cx='4.4' cy='5.2' r='1.5'/><circle cx='4.4' cy='12' r='1.5'/><circle cx='4.4' cy='18.8' r='1.5'/></svg><div style='flex:1'><div style='font-size:16px;color:#1C1B1F'>配置</div><div style='font-size:12.5px;color:#8A8A8E;margin-top:3px'>未选择</div></div></div><div style='margin-top:22px'><div style='display:flex;align-items:center;gap:18px;padding:13px 8px'><svg width='21' height='21' viewBox='0 0 24 24' fill='none' stroke='#2B2B2E' stroke-width='1.9'><rect x='9' y='4' width='12' height='2.4' rx='1.2'/><rect x='9' y='10.8' width='12' height='2.4' rx='1.2'/><rect x='9' y='17.6' width='12' height='2.4' rx='1.2'/><circle cx='4.4' cy='5.2' r='1.5'/><circle cx='4.4' cy='12' r='1.5'/><circle cx='4.4' cy='18.8' r='1.5'/></svg><div style='font-size:15.5px;color:#1C1B1F'>日志</div></div><div style='display:flex;align-items:center;gap:18px;padding:13px 8px'><svg width='21' height='21' viewBox='0 0 24 24' fill='none' stroke='#2B2B2E' stroke-width='1.7'><circle cx='12' cy='12' r='3.1'/><path d='M12 2.6l1.2 2.6 2.8-.6.6 2.8 2.6 1.2-1.4 2.5 1.4 2.5-2.6 1.2-.6 2.8-2.8-.6L12 21.4l-1.2-2.6-2.8.6-.6-2.8-2.6-1.2 1.4-2.5-1.4-2.5 2.6-1.2.6-2.8 2.8.6z'/></svg><div style='font-size:15.5px;color:#1C1B1F'>设置</div></div><div style='display:flex;align-items:center;gap:18px;padding:13px 8px'><div style='width:21px;height:21px;border:1.9px solid #2B2B2E;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#2B2B2E'>?</div><div style='font-size:15.5px;color:#1C1B1F'>帮助</div></div><div style='display:flex;align-items:center;gap:18px;padding:13px 8px'><div style='width:21px;height:21px;border:1.9px solid #2B2B2E;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#2B2B2E;font-family:Georgia,serif'>i</div><div style='font-size:15.5px;color:#1C1B1F'>关于</div></div></div></div>"
+        }
+      ]
+    },
+    "s2": {
+      "nav": {
+        "title": "配置",
+        "left": "back",
+        "right": "plus"
+      },
+      "body": [
+        {
+          "empty": {
+            "t": "还没有配置文件",
+            "s": "点右上角的 + 从 URL 导入"
+          }
+        }
+      ]
+    },
+    "s3": {
+      "nav": {
+        "title": "",
+        "left": "back",
+        "right": "check"
+      },
+      "body": [
+        {
+          "html": "<div style='padding:8px 18px'><div style='display:flex;gap:9px;align-items:flex-start;background:#EDF3FB;border-radius:6px;padding:12px 13px;font-size:12.5px;color:#3C4A5C;line-height:1.6'><span style='font-weight:800;color:#1565C0'>i</span><span>仅接受 <b>Clash 配置文件</b>（包含代理／规则）</span></div><div style='margin-top:26px;border-bottom:1px solid #DCDCE1;padding-bottom:8px'><div style='font-size:11.5px;color:#8A8A8E'>名称</div><div style='font-size:15.5px;color:#1C1B1F;margin-top:6px'>新配置</div></div><div style='margin-top:22px;border-bottom:1px solid #DCDCE1;padding-bottom:8px'><div style='font-size:11.5px;color:#8A8A8E'>URL</div><div style='font-size:15.5px;color:#A8A8AE;margin-top:6px'>机场订阅地址</div><div style='font-size:11px;color:#A8A8AE;margin-top:5px'>仅接受 http(s) 和 content 类型</div></div><div style='margin-top:22px;border-bottom:1px solid #DCDCE1;padding-bottom:8px'><div style='font-size:11.5px;color:#8A8A8E'>自动更新</div><div style='font-size:15.5px;color:#1C1B1F;margin-top:6px'>已禁用</div></div><div style='margin-top:22px;display:flex;align-items:center;gap:14px;padding-bottom:8px'><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#2B2B2E' stroke-width='1.7'><path d='M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2.4h8.8A1.5 1.5 0 0 1 21 9.9v8.6A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5z'/></svg><div><div style='font-size:15px;color:#1C1B1F'>浏览文件</div><div style='font-size:11.5px;color:#A8A8AE;margin-top:3px'>浏览配置文件和外部资源</div></div></div></div>"
+        }
+      ]
+    },
+    "s4": {
+      "nav": {
+        "title": "",
+        "left": "back",
+        "right": "check"
+      },
+      "body": [
+        {
+          "html": "<div style='padding:8px 18px'><div style='display:flex;gap:9px;align-items:flex-start;background:#EDF3FB;border-radius:6px;padding:12px 13px;font-size:12.5px;color:#3C4A5C;line-height:1.6'><span style='font-weight:800;color:#1565C0'>i</span><span>仅接受 <b>Clash 配置文件</b>（包含代理／规则）</span></div><div style='margin-top:26px;border-bottom:1.6px solid #1565C0;padding-bottom:8px'><div style='font-size:11.5px;color:#1565C0'>名称</div><div style='font-size:15.5px;color:#1C1B1F;margin-top:6px'>我的机场</div></div><div style='margin-top:22px;border-bottom:1.6px solid #1565C0;padding-bottom:8px'><div style='font-size:11.5px;color:#1565C0'>URL</div><div style='font-size:14px;color:#1C1B1F;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>https://example.com/api/v1/client/subscribe?token=8f3a…</div></div><div style='margin-top:22px;border-bottom:1.6px solid #1565C0;padding-bottom:8px'><div style='font-size:11.5px;color:#1565C0'>自动更新</div><div style='font-size:15.5px;color:#1C1B1F;margin-top:6px'>1440 分钟</div></div><div style='margin-top:26px;font-size:12px;color:#8A8A8E;line-height:1.65'>右上角对勾是保存。<b style='color:#1C1B1F'>保存后会自动拉取一次配置</b>，节点数就出来了。</div></div>"
+        }
+      ]
+    },
+    "s5": {
+      "nav": {
+        "title": "配置",
+        "left": "back",
+        "right": "plus"
+      },
+      "body": [
+        {
+          "html": "<div style='padding:6px 12px'><div style='background:#fff;border-radius:5px;padding:13px 14px;display:flex;align-items:center;gap:14px;box-shadow:0 1px 3px #0000001f'><div style='width:22px;height:22px;border-radius:50%;background:#1565C0;display:flex;align-items:center;justify-content:center;flex:none'><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='3.2'><path d='M4 12.5l5.2 5.2L20 6.8'/></svg></div><div style='flex:1'><div style='font-size:15.5px;color:#1C1B1F'>我的机场</div><div style='font-size:11.5px;color:#8A8A8E;margin-top:3px'>2026-12-25 12:40 · 42 个节点</div></div><div style='font-size:20px;color:#6A6A70;letter-spacing:1px;line-height:1'>⋮</div></div><div style='background:#fff;border-radius:5px;padding:13px 14px;display:flex;align-items:center;gap:14px;box-shadow:0 1px 3px #0000001f;margin-top:12px'><div style='width:22px;height:22px;border-radius:50%;border:1.8px solid #B8B8BE;flex:none'></div><div style='flex:1'><div style='font-size:15.5px;color:#1C1B1F'>备用机场</div><div style='font-size:11.5px;color:#8A8A8E;margin-top:3px'>2026-12-20 09:12 · 18 个节点</div></div><div style='font-size:20px;color:#6A6A70;letter-spacing:1px;line-height:1'>⋮</div></div><div style='margin-top:20px;display:flex;gap:9px;background:#FFF7E6;border-radius:6px;padding:12px 13px;font-size:12.5px;color:#7A5B18;line-height:1.6'><span style='font-weight:800'>!</span><span>圆圈变蓝才叫「选中」。不选中直接启动，会提示<b>未选择配置文件</b>。</span></div></div>"
+        }
+      ]
+    },
+    "s6": {
+      "nav": {
+        "bare": true
+      },
+      "body": [
+        {
+          "html": "<div style='padding:0 12px'><div style='display:flex;align-items:center;gap:11px;padding:16px 4px 20px'><div style='width:36px;height:36px;border-radius:8px;background:linear-gradient(140deg,#4C6EF5,#7C3AED);color:#fff;font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif'>M</div><div style='font-size:18px;font-weight:700;color:#1C1B1F'>Clash Meta for Android</div></div><div style='background:#8C8C8C;border-radius:5px;padding:15px 16px;display:flex;align-items:center;gap:15px;box-shadow:0 2px 5px #00000026'><div style='width:26px;height:26px;border-radius:50%;border:2.2px solid #fff;position:relative;flex:none'><span style='position:absolute;left:50%;top:50%;width:2px;height:21px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)'></span></div><div><div style='font-size:16.5px;color:#fff;font-weight:600'>已停止</div><div style='font-size:12.5px;color:#ffffffd0;margin-top:2px'>点此启动</div></div></div><div style='margin-top:14px;background:#fff;border-radius:5px;padding:13px 16px;display:flex;align-items:center;gap:15px;box-shadow:0 1px 3px #0000001f'><svg width='21' height='21' viewBox='0 0 24 24' fill='none' stroke='#2B2B2E' stroke-width='1.9'><rect x='9' y='4' width='12' height='2.4' rx='1.2'/><rect x='9' y='10.8' width='12' height='2.4' rx='1.2'/><rect x='9' y='17.6' width='12' height='2.4' rx='1.2'/><circle cx='4.4' cy='5.2' r='1.5'/><circle cx='4.4' cy='12' r='1.5'/><circle cx='4.4' cy='18.8' r='1.5'/></svg><div style='flex:1'><div style='font-size:16px;color:#1C1B1F'>配置</div><div style='font-size:12.5px;color:#1565C0;margin-top:3px'>我的机场 · 已选中</div></div></div></div>"
+        }
+      ],
+      "alert": {
+        "title": "连接请求",
+        "msg": "Clash Meta for Android 想要设置一个 VPN 连接，以便监控网络流量。只有您确认后，才会建立该连接。",
+        "cancel": "取消",
+        "ok": "确定"
+      }
+    },
+    "s7": {
+      "nav": {
+        "bare": true
+      },
+      "body": [
+        {
+          "html": "<div style='padding:0 12px'><div style='display:flex;align-items:center;gap:11px;padding:16px 4px 20px'><div style='width:36px;height:36px;border-radius:8px;background:linear-gradient(140deg,#4C6EF5,#7C3AED);color:#fff;font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif'>M</div><div style='font-size:18px;font-weight:700;color:#1C1B1F'>Clash Meta for Android</div></div><div style='background:#1565C0;border-radius:5px;padding:15px 16px;display:flex;align-items:center;gap:15px;box-shadow:0 2px 6px #1565C040'><div style='width:26px;height:26px;border-radius:50%;border:2.2px solid #fff;display:flex;align-items:center;justify-content:center;flex:none'><svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='3.2'><path d='M4 12.5l5.2 5.2L20 6.8'/></svg></div><div><div style='font-size:16.5px;color:#fff;font-weight:600'>运行中</div><div style='font-size:12.5px;color:#ffffffd0;margin-top:2px'>40.70 KB 已转发</div></div></div><div style='margin-top:14px;background:#fff;border-radius:5px;padding:13px 16px;display:flex;align-items:center;gap:15px;box-shadow:0 1px 3px #0000001f'><svg width='21' height='21' viewBox='0 0 24 24' fill='none' stroke='#2B2B2E' stroke-width='1.9'><circle cx='7' cy='7' r='2.4'/><circle cx='17' cy='7' r='2.4'/><circle cx='7' cy='17' r='2.4'/><circle cx='17' cy='17' r='2.4'/></svg><div style='flex:1'><div style='font-size:16px;color:#1C1B1F'>代理</div><div style='font-size:12.5px;color:#8A8A8E;margin-top:3px'>规则模式</div></div></div><div style='margin-top:12px;background:#fff;border-radius:5px;padding:13px 16px;display:flex;align-items:center;gap:15px;box-shadow:0 1px 3px #0000001f'><svg width='21' height='21' viewBox='0 0 24 24' fill='none' stroke='#2B2B2E' stroke-width='1.9'><rect x='9' y='4' width='12' height='2.4' rx='1.2'/><rect x='9' y='10.8' width='12' height='2.4' rx='1.2'/><rect x='9' y='17.6' width='12' height='2.4' rx='1.2'/><circle cx='4.4' cy='5.2' r='1.5'/><circle cx='4.4' cy='12' r='1.5'/><circle cx='4.4' cy='18.8' r='1.5'/></svg><div style='flex:1'><div style='font-size:16px;color:#1C1B1F'>配置</div><div style='font-size:12.5px;color:#1565C0;margin-top:3px'>我的机场 · 已选中</div></div></div></div>"
+        }
+      ]
+    },
+    "s8": {
+      "nav": {
+        "title": "代理",
+        "left": "back",
+        "right": "speed"
+      },
+      "body": [
+        {
+          "note": "点节点即切换，右上角 <b>闪电</b> 是测延迟，绿色数字是通的。"
+        },
+        {
+          "card": [
+            {
+              "node": {
+                "name": "香港 01 | HKG",
+                "proto": "Vmess · 1.0x",
+                "ms": "48ms",
+                "sel": true
+              }
+            },
+            {
+              "node": {
+                "name": "香港 02 | HKG",
+                "proto": "Vmess · 1.0x",
+                "ms": "55ms"
+              }
+            },
+            {
+              "node": {
+                "name": "日本 01 | JPN",
+                "proto": "Trojan · 1.0x",
+                "ms": "72ms"
+              }
+            },
+            {
+              "node": {
+                "name": "新加坡 01 | SGP",
+                "proto": "Vmess · 1.0x",
+                "ms": "88ms"
+              }
+            },
+            {
+              "node": {
+                "name": "美国 01 | USA",
+                "proto": "Vmess · 1.0x",
+                "ms": "165ms"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "n": "01",
+      "screen": "s1",
+      "title": "先认这个界面",
+      "tag": "认界面",
+      "cap": "主界面：已停止、配置、日志、设置",
+      "lead": "打开就是这一屏。灰按钮是总开关，下面「配置」写着未选择——这就是全部入口。",
+      "points": [
+        "<b>灰色大按钮</b>：现在是停止状态，点它才启动",
+        "<b>配置</b>：写「未选择」说明还没导入订阅",
+        "下面四行：日志、设置、帮助、关于，暂时不用管"
+      ],
+      "tip": "灰按钮是开关，<b>配置</b>写「未选择」= 还没导入。",
+      "voice": "打开 CMFA，就是这一屏。最上面那个灰色的按钮是总开关，现在是停止状态，点它才会启动。下面第二块写着配置，后面是未选择，说明还没有导入任何订阅。再往下是日志、设置、帮助、关于，前两步都用不上。"
+    },
+    {
+      "n": "02",
+      "screen": "s2",
+      "title": "进配置页，这里是空的",
+      "tag": "配置",
+      "cap": "配置页空态，右上角 + 是入口",
+      "lead": "点「配置」进来：白的，什么都没有。所有跟订阅有关的事都在这个页面。",
+      "points": [
+        "右上角的 <b>+</b> 是唯一入口",
+        "页面顶部返回箭头可以随时回主界面"
+      ],
+      "tip": "所有订阅相关操作都在这一页，<b>+</b> 是入口。",
+      "voice": "点配置进来，页面是空的，什么都没有。别慌，这是对的。所有跟订阅有关的操作都在这个页面里，右上角那个加号就是唯一的入口。"
+    },
+    {
+      "n": "03",
+      "screen": "s3",
+      "title": "点 + 新建，选从 URL 导入",
+      "tag": "关键一步",
+      "cap": "新建配置：名称、URL、自动更新、浏览文件",
+      "lead": "点 + 会问你从哪里导入。选「从 URL 导入」，就是下面这个表单。",
+      "points": [
+        "<b>名称</b>：随便写，自己认得出就行",
+        "<b>URL</b>：粘贴订阅链接，只认 http(s)",
+        "<b>自动更新</b>：默认禁用，建议后面填 1440",
+        "「浏览文件」是导入本地 yaml，平时不用"
+      ],
+      "warn": "CMFA 只吃 <strong>Clash 格式</strong>的订阅。粘 v2ray 那种一长串 base64 进来，保存后会提示解析失败。",
+      "tip": "只吃 <b>Clash 格式</b>订阅，不是 base64。",
+      "voice": "点加号，会问你要从哪里导入，选从 URL 导入。出来的就是这个表单。名称随便写。URL 粘贴订阅链接，它只认 http 和 https。自动更新默认是禁用的，建议填一千四百四十，也就是一天更新一次。最下面浏览文件是导入本地 yaml 用的，平时不用管。"
+    },
+    {
+      "n": "04",
+      "screen": "s4",
+      "title": "填好三项，右上角保存",
+      "tag": "填表",
+      "cap": "填好名称、链接、1440 分钟后点右上角对勾",
+      "lead": "名称填个能认的，链接整段粘，自动更新填 1440。右上角对勾是保存。",
+      "points": [
+        "链接复制完确认开头是 <b>https://</b>，末尾 token 别丢",
+        "自动更新 1440 = 每 24 小时拉一次，别填太小",
+        "保存后会自动下载一次配置，等几秒"
+      ],
+      "warn": "如果保存后一直转圈或者节点数是 0，先检查链接。确认无误就返回上一页，右键菜单里选<strong>更新</strong>再来一次。",
+      "tip": "填完点右上角 <b>对勾</b>，会自动拉一次配置。",
+      "voice": "名称填个自己能认出来的，链接整段粘进去，自动更新填一千四百四十。填完点右上角那个对勾保存。保存之后它会自动下载一次配置，等几秒钟，节点数就会出来。如果一直转圈或者显示零个节点，先回头检查链接是不是完整。"
+    },
+    {
+      "n": "05",
+      "screen": "s5",
+      "title": "必须点一下圆圈选中它",
+      "tag": "最容易漏",
+      "cap": "圆圈变蓝 = 选中；灰色空心 = 没选中",
+      "lead": "导入完回到列表，卡片左边是个空心圆圈。点一下，变蓝打勾，才算真的生效。",
+      "points": [
+        "圆圈变蓝 + 打勾 = 选中",
+        "卡片右下会显示节点数量",
+        "后面的三点菜单里有更新、编辑、删除"
+      ],
+      "warn": "这是新手第一大坑：<strong>导入不等于选中</strong>。不选中就回主界面启动，会直接提示「未选择配置文件」。",
+      "tip": "圆圈变蓝打勾才算生效，<b>导入 ≠ 选中</b>。",
+      "voice": "导入完回到配置列表，卡片左边是一个空心的圆圈。一定要点一下，让它变成蓝色并且打上勾，这张配置才算真的生效。这是新手最容易漏的一步，导入不等于选中。不选中的话，回主界面点启动会直接提示未选择配置文件。"
+    },
+    {
+      "n": "06",
+      "screen": "s6",
+      "title": "回主界面启动，授权 VPN",
+      "tag": "授权",
+      "cap": "安卓系统 VPN 授权弹窗，点确定",
+      "lead": "回主界面，灰色按钮现在可以点了。点它，安卓会弹一个系统 VPN 授权框。",
+      "points": [
+        "弹窗文案是系统的，不是 App 自己的",
+        "点 <b>确定</b> 才会真正建立连接",
+        "点取消就还是停着，什么都不会发生"
+      ],
+      "warn": "这个弹窗每次重装或者清除数据后会再出现一次，<strong>属正常现象</strong>。安卓对 VPN 类应用有强制授权，绕不过去。",
+      "tip": "这是<b>系统弹窗</b>，必须点确定。",
+      "voice": "回到主界面，那个灰色的按钮现在可以点了。点下去，安卓会弹出一个系统的 VPN 授权框，问你是否允许建立连接。这个弹窗是系统弹的，不是软件自己的，必须点确定才能真的连上。点取消的话还是停着，什么都不会发生。"
+    },
+    {
+      "n": "07",
+      "screen": "s7",
+      "title": "看到「运行中」就通了",
+      "tag": "验收",
+      "cap": "蓝色运行中 + 已转发流量 + 多出「代理」一项",
+      "lead": "授权之后按钮变蓝，写「运行中」，下面还有一行已转发流量。同时多出「代理」这一项。",
+      "points": [
+        "按钮变<b>蓝色</b> + 显示转发流量 = 已经在跑",
+        "新出现的「代理」就是选节点的地方",
+        "下拉通知栏也能看到 CMFA 的常驻通知"
+      ],
+      "tip": "变蓝 + 有流量数字 = 通了。",
+      "voice": "授权之后，按钮会变成蓝色，上面写运行中，下面还有一行已经转发的流量。同时列表里会多出一项代理，那就是选节点的地方。看到蓝色的运行中和流量数字，说明已经在跑了。"
+    },
+    {
+      "n": "08",
+      "screen": "s8",
+      "title": "选节点，先测延迟",
+      "tag": "选节点",
+      "cap": "代理页按组列节点，点即切换",
+      "lead": "点「代理」。按代理组列出节点，点哪个就切到哪个。挑之前先测延迟。",
+      "points": [
+        "<b>规则模式</b>：只有命中的流量才走节点，默认就这个",
+        "延迟只是握手快慢，不等于下载速度",
+        "超时的先跳过，在能通的里面挑近的"
+      ],
+      "warn": "一片<strong>超时</strong>不一定是节点挂了，可能是测试地址被挡。换一组再看，或者去设置里改测试 URL。",
+      "tip": "超时的先跳过，别一个个去试。",
+      "voice": "点代理。这里按代理组把节点列出来，点哪个就切到哪个。挑之前先点闪电图标测延迟。规则模式是默认的，只有被规则命中的流量才走节点。延迟只说明握手快，不代表下载速度，超时的先跳过。"
+    }
+  ],
+  "reminders": [
+    {
+      "t": "导入 ≠ 选中，圆圈变蓝才算",
+      "d": "这是 CMFA 最高频的问题，比订阅本身出错还常见。"
+    },
+    {
+      "t": "只吃 Clash 格式的订阅",
+      "d": "v2ray 那种 base64 粘进来会解析失败，格式不对就是不对。"
+    },
+    {
+      "t": "国产 ROM 要加电池白名单",
+      "d": "小米、华为、OPPO 会把后台代理进程杀掉，加入「不受限制」才能稳定常驻。"
+    }
+  ],
+  "end_tag": "三条比教程更重要",
+  "end_tip": "记住这三条，能省掉 90% 的「怎么连不上」。",
+  "end_voice": "最后三条比教程本身更重要。第一，导入不等于选中，圆圈变蓝才算。第二，只吃 Clash 格式的订阅。第三，国产手机记得把 CMFA 加进电池优化白名单，不然后台会被杀掉。",
+  "faq": [
+    {
+      "q": "启动提示「未选择配置文件」？",
+      "a": "回配置页，点一下卡片左边的圆圈，变蓝打勾后再回主界面启动。"
+    },
+    {
+      "q": "保存后一直转圈或者 0 个节点？",
+      "a": "先确认链接完整，再确认是不是 Clash 格式。都对了就在卡片三点菜单里点「更新」重拉一次。"
+    },
+    {
+      "q": "连上了但部分 App 没网？",
+      "a": "去设置里看「自动路由系统流量」有没有开。另外检查是不是规则模式把该应用直连了，临时切全局测试一下。"
+    },
+    {
+      "q": "为什么每次重启手机都要重新授权？",
+      "a": "安卓对 VPN 应用的策略。CMFA 设置里有「开机自启」，打开后重启会自动连，但系统仍可能要求一次确认。"
+    }
+  ],
+  "cover_tag": "开始之前",
+  "cover_tip": "安卓上从装好到能用，<b>8 步</b>。",
+  "cover_voice": "Clash Meta for Android，从装好到真正能用，一共八步。",
+  "end_big": "到这里就能正常用了",
+  "end_p": "导入 → 选中 → 授权 VPN → 选节点。剩下都是调优。",
+  "footer": "本教程为界面复刻演示，实际操作请以你安装的版本为准。"
+}
