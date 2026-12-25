@@ -853,12 +853,63 @@ def cmd_init(a):
     print(f'✓ 模板 → {dst}\n改完跑：tk all {dst}')
     return 0
 
+# ─────────────────── vistaro 导出（把同一份 app.json 变成外部时间轴） ───────────────────
+VISTARO_ADAPT = """
+html,body{width:%(w)dpx;height:%(h)dpx;padding:0;margin:0;background:#fff;display:block;overflow:hidden}
+.screen{position:absolute;top:0;left:0;border-radius:0;box-shadow:none}
+.screen:not(:first-of-type){display:none}
+"""
+
+def vsec(txt, cps=4.8, pad=0.9):
+    txt = re.sub(r'<[^>]+>', '', txt or '')
+    return round(pad + len(txt) / cps, 1)
+
+def build_vistaro(app, outdir):
+    theme = app.get('theme', 'ios')
+    w, h, _ = THEMES.get(theme, THEMES['ios'])
+    d = Path(outdir); d.mkdir(parents=True, exist_ok=True)
+    body = ''.join(build_screen(sid, spec, theme, app.get('app', '')) for sid, spec in app.get('screens', {}).items())
+    (d / 'index.html').write_text(
+        f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+        f'<title>{app.get("app","")}</title><style>{css(theme)}</style>'
+        f'<style>{VISTARO_ADAPT % {"w": w, "h": h}}</style></head><body>{body}</body></html>')
+    steps, t = [], 0.0
+    for i, st in enumerate(app.get('steps', [])):
+        sid = st.get('screen')
+        hit = st.get('hit')
+        if hit:
+            steps.append({'id': f'{sid}-click', 'time': f'{t:.1f}s', 'action': 'click',
+                          'target': hit, 'guide': False, 'subtitle': None})
+            t = round(t + 0.6, 1)
+        act = {'id': sid, 'time': f'{t:.1f}s', 'action': 'transitionScreen' if i else 'wait',
+               'title': st.get('title', ''), 'subtitle': st.get('cap', ''),
+               'narration': st.get('voice', '')}
+        if i:
+            act['target'] = f'#{sid}'; act['transition'] = 'cut'
+        steps.append(act)
+        t = round(t + vsec(st.get('voice') or st.get('cap')), 1)
+    cfg = {'meta': {'title': app.get('seo_title') or app.get('app', ''), 'slug': app.get('slug', 'demo'),
+                    'app': app.get('app', ''), 'locale': 'zh-CN', 'cursor': 'mac', 'tailMs': 1200,
+                    'brand': {'accent': '#1a73e8'}},
+           'steps': steps}
+    (d / 'vistaro.config.json').write_text(json.dumps(cfg, ensure_ascii=False, indent=2))
+    return d, len(steps), t
+
+def cmd_vistaro(a):
+    app = load(a.app); od, _ = outdirs(app)
+    d, n, dur = build_vistaro(app, od / 'vistaro')
+    print(f'✓ {d}\n  {n} 条动作，约 {dur:.1f}s')
+    print(f'  npx vistaro check {d}')
+    print(f'  npx vistaro export {d} -o {d}/demo.mp4 --guide -w 1440 -H 900')
+    return 0
+
 def main():
     ap = argparse.ArgumentParser(prog='tk', description='tutorial-kit')
     sp = ap.add_subparsers(dest='cmd')
     for name, fn, helptext in [('doctor', cmd_doctor, '环境自检'), ('screens', cmd_screens, '渲染界面'),
                                ('guide', cmd_guide, '长图'), ('video', cmd_video, '视频'),
-                               ('site', cmd_site, '站点'), ('all', cmd_all, '全流程')]:
+                               ('site', cmd_site, '站点'), ('all', cmd_all, '全流程'),
+                               ('vistaro', cmd_vistaro, '导出为 vistaro 时间轴')]:
         s = sp.add_parser(name, help=helptext)
         if name != 'doctor': s.add_argument('app')
         if name in ('video', 'all'):

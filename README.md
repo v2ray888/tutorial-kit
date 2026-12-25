@@ -135,3 +135,21 @@ python3 tk.py all examples/web/app.json          # Gmail 注册 8 步，1440×90
 | web | 1440×900 | 1280×800 | 1000 |
 
 网页皮肤常用件：`.tabs/.tab/.omni/.nb` 浏览器 chrome，`.gpage/.gcard/.gtitle/.gsub/.gfield/.gbtn/.gfoot/.glink/.gbar/.gsug/.gterms/.gchk/.gbox` 表单件；`.gpage.top` 顶部对齐（账号页），`.gpage` 居中（登录页）。
+
+## 与 vistaro 互通
+
+同一份 `app.json` 可以再导出一份给 [vistaro](https://www.npmjs.com/package/vistaro) 的时间轴（它是给 agent 用的 demo 视频 CLI）：
+
+```bash
+python3 tk.py vistaro examples/web/app.json
+npx vistaro check  out/gmail/vistaro
+npx vistaro export out/gmail/vistaro -o demo.mp4 -w 1440 -H 900 --guide
+```
+
+它会拿到 `index.html`（8 屏 mockup + 适配层）和 `vistaro.config.json`（15 条动作）。差别：
+
+- 我们出的是「图 + 字幕条」的幻灯片视频，它出的是全屏原生 UI + 光标飞行 + 点击涟漪 + 转场
+- 它的旁白只能用 OpenAI TTS 或 macOS `say`；Linux 上就用它出静音画面，再拿 edge-tts 的音轨按同一时间轴贴上去
+- 它另外给 `guide.html`（每步一张裁剪图），不是我们的 1080 长图和静态站
+
+`steps[].hit` 是给它的选择器：这一屏的教学动作发生在**上一屏**的哪个元素上，转换时会自动插一条 `click`。
